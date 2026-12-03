@@ -15,7 +15,7 @@ MODEL_PATHS = {
     "int4": "./models/qwen-int4",
 }
 
-with open("questions.json") as f:
+with open("data/questions.json") as f:
     questions = json.load(f)
 log.info("Loaded %d questions", len(questions))
 
@@ -65,7 +65,7 @@ for precision, model_path in MODEL_PATHS.items():
     gc.collect()
 
 df = pd.DataFrame(results)
-df.to_csv("results.csv", index=False)
+df.to_csv("results/results.csv", index=False)
 
-log.info("Evaluation completed, wrote %d rows to results.csv", len(df))
+log.info("Evaluation completed, wrote %d rows to results/results.csv", len(df))
 log.info("\n%s", df[["precision", "latency_seconds"]])

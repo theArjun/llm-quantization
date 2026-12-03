@@ -52,10 +52,10 @@ def judge(question: str, expected: str, answer: str) -> dict:
     return {"score": score, "reason": verdict.get("reason", "")}
 
 
-with open("questions.json") as f:
+with open("data/questions.json") as f:
     expected = {q["id"]: q["expected_answer"] for q in json.load(f)}
 
-df = pd.read_csv("results.csv")
+df = pd.read_csv("results/results.csv")
 log.info("Judging %d answers with %s", len(df), JUDGE_MODEL)
 
 scores, reasons = [], []
@@ -67,7 +67,7 @@ for row in df.itertuples():
 
 df["score"] = scores
 df["reason"] = reasons
-df.to_csv("eval-result.csv", index=False)
+df.to_csv("results/eval-result.csv", index=False)
 
-log.info("Wrote %d rows to eval-result.csv", len(df))
+log.info("Wrote %d rows to results/eval-result.csv", len(df))
 log.info("\n%s", df.groupby("precision")["score"].mean().round(2))

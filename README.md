@@ -2,6 +2,30 @@
 
 Compares Qwen2.5-1.5B-Instruct at fp16, int8 and int4 on Apple Silicon (MLX), then scores the answers with an LLM judge.
 
+## Project structure
+
+```
+.
+├── Makefile           # download, convert-*, generate-* targets
+├── evaluate.py        # runs the questions on every model -> results/results.csv
+├── judge.py           # LLM-as-judge via OpenRouter -> results/eval-result.csv
+├── data/
+│   └── questions.json # 60 questions with expected answers, 6 categories
+├── results/
+│   ├── results.csv    # raw answers and latency per model
+│   └── eval-result.csv # results.csv plus score (1-10) and reason
+├── .env.example       # template for OPENROUTER_API_KEY
+├── .envrc             # direnv: activates .venv on cd
+├── pyproject.toml     # dependencies (uv)
+└── models/            # downloaded and converted weights (git-ignored)
+    ├── qwen-original/
+    ├── qwen-fp16/
+    ├── qwen-int8/
+    └── qwen-int4/
+```
+
+Pipeline: `download` → `convert-*` → `evaluate.py` → `judge.py`.
+
 ## 1. Install
 
 Requires [uv](https://docs.astral.sh/uv/).
@@ -10,6 +34,8 @@ Requires [uv](https://docs.astral.sh/uv/).
 uv sync
 source .venv/bin/activate   # puts hf and mlx_lm.* on PATH for make
 ```
+
+With [direnv](https://direnv.net/), run `direnv allow` once and `.envrc` activates the environment automatically.
 
 ## 2. Download the model
 
@@ -35,26 +61,26 @@ make generate-int4 PROMPT="What is quantization?"
 
 ## 4. Evaluate
 
-Runs every question in `questions.json` against all three models and records answers and latency.
+Runs every question in `data/questions.json` against all three models and records answers and latency.
 
 ```sh
-python evaluate.py   # -> results.csv
+python evaluate.py   # -> results/results.csv
 ```
 
 ## 5. Judge
 
-Scores each answer 1-10 against the expected answer in `questions.json`, via OpenRouter.
+Scores each answer 1-10 against the expected answer in `data/questions.json`, via OpenRouter.
 
 ```sh
 cp .env.example .env   # then set OPENROUTER_API_KEY
-python judge.py        # -> eval-result.csv
+python judge.py        # -> results/eval-result.csv
 ```
 
 The judge model defaults to `openrouter/free`; set `JUDGE_MODEL` to pin one model so all precisions are graded by the same judge.
 
 ## Results
 
-60 questions × 3 precisions = 180 answers, generated on an Apple M1 Pro (16 GB) with `max_tokens=128`. Each answer was scored 1–10 against the reference in `questions.json` (scored by Claude Code directly, not by `judge.py`). Full per-answer scores and reasons are in `eval-result.csv`.
+60 questions × 3 precisions = 180 answers, generated on an Apple M1 Pro (16 GB) with `max_tokens=128`. Each answer was scored 1–10 against the reference in `data/questions.json` (scored by Claude Code directly, not by `judge.py`). Full per-answer scores and reasons are in `results/eval-result.csv`.
 
 ### At a glance
 
@@ -90,11 +116,11 @@ xychart-beta
 | **int8** | **1.5 GB** | **7.62** | 36 / 60 | 6 | 1.60 s | **1.65×** |
 | int4 | 0.84 GB | 7.18 | 31 / 60 | 11 | 1.24 s | 2.1× |
 
-Median latency is per question. Throughput and truncation are measured below from `results.csv`.
+Median latency is per question. Throughput and truncation are measured below from `results/results.csv`.
 
 ### Throughput and truncation
 
-Output tokens counted with the Qwen tokenizer over the raw answers and latencies in `results.csv`.
+Output tokens counted with the Qwen tokenizer over the raw answers and latencies in `results/results.csv`.
 
 | Precision | Median tokens/s | Total time (60 Qs) | Worst latency | Answers hitting 128-token cap |
 |---|---|---|---|---|
