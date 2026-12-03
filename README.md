@@ -9,11 +9,13 @@ Compares Qwen2.5-1.5B-Instruct at fp16, int8 and int4 on Apple Silicon (MLX), th
 ├── Makefile           # download, convert-*, generate-* targets
 ├── evaluate.py        # runs the questions on every model -> results/results.csv
 ├── judge.py           # LLM-as-judge via OpenRouter -> results/eval-result.csv
+├── charts.py          # renders the README charts -> results/charts/*.svg
 ├── data/
 │   └── questions.json # 60 questions with expected answers, 6 categories
 ├── results/
 │   ├── results.csv    # raw answers and latency per model
-│   └── eval-result.csv # results.csv plus score (1-10) and reason
+│   ├── eval-result.csv # results.csv plus score (1-10) and reason
+│   └── charts/        # SVG charts used in this README
 ├── .env.example       # template for OPENROUTER_API_KEY
 ├── .envrc             # direnv: activates .venv on cd
 ├── pyproject.toml     # dependencies (uv)
@@ -24,7 +26,7 @@ Compares Qwen2.5-1.5B-Instruct at fp16, int8 and int4 on Apple Silicon (MLX), th
     └── qwen-int4/
 ```
 
-Pipeline: `download` → `convert-*` → `evaluate.py` → `judge.py`.
+Pipeline: `download` → `convert-*` → `evaluate.py` → `judge.py` → `charts.py`.
 
 ## 1. Install
 
@@ -78,35 +80,21 @@ python judge.py        # -> results/eval-result.csv
 
 The judge model defaults to `openrouter/free`; set `JUDGE_MODEL` to pin one model so all precisions are graded by the same judge.
 
+## 6. Charts
+
+Redraws the SVG charts below from `results/eval-result.csv`.
+
+```sh
+python charts.py   # -> results/charts/*.svg
+```
+
 ## Results
 
 60 questions × 3 precisions = 180 answers, generated on an Apple M1 Pro (16 GB) with `max_tokens=128`. Each answer was scored 1–10 against the reference in `data/questions.json` (scored by Claude Code directly, not by `judge.py`). Full per-answer scores and reasons are in `results/eval-result.csv`.
 
 ### At a glance
 
-```mermaid
-xychart-beta
-    title "Mean quality score (1-10)"
-    x-axis [fp16, int8, int4]
-    y-axis "Score" 0 --> 10
-    bar [7.53, 7.62, 7.18]
-```
-
-```mermaid
-xychart-beta
-    title "Generation speed (median tokens/s)"
-    x-axis [fp16, int8, int4]
-    y-axis "Tokens/s" 0 --> 120
-    bar [47.3, 78.1, 100.2]
-```
-
-```mermaid
-xychart-beta
-    title "Model size on disk (GB)"
-    x-axis [fp16, int8, int4]
-    y-axis "GB" 0 --> 3
-    bar [2.9, 1.5, 0.84]
-```
+![Mean score, speed and size for fp16, int8 and int4](results/charts/overview.svg)
 
 ### Summary
 
@@ -145,25 +133,7 @@ Answers hitting the cap, by category (fp16 / int8 / int4): coding 10/9/10, factu
 | summarization | 7.4 | 7.3 | 7.4 |
 | reasoning | 4.5 | 5.6 | 6.4 |
 
-Change in score compared with fp16. The flat line is zero (no change); points above it beat fp16:
-
-```mermaid
-xychart-beta
-    title "int8 vs fp16: score change by category"
-    x-axis [coding, factual, maths, instruction, summary, reasoning]
-    y-axis "Score change" -2 --> 2
-    line [0.2, -0.1, 0.0, -0.6, -0.1, 1.1]
-    line [0, 0, 0, 0, 0, 0]
-```
-
-```mermaid
-xychart-beta
-    title "int4 vs fp16: score change by category"
-    x-axis [coding, factual, maths, instruction, summary, reasoning]
-    y-axis "Score change" -2 --> 2
-    line [-0.8, -1.1, -1.0, -1.1, 0.0, 1.9]
-    line [0, 0, 0, 0, 0, 0]
-```
+![Score change versus fp16 by category for int8 and int4](results/charts/category-change.svg)
 
 ### Key findings
 
