@@ -1,0 +1,1226 @@
+id,category,precision,question,answer,latency_seconds,score,reason
+1,factual,fp16,What is the difference between a process and a thread?,"A process and a thread are both fundamental concepts in computer science, but they serve different purposes and have distinct characteristics.
+
+1. **Process**: A process is an instance of a program that is running on a computer. It is the basic unit of execution in a computer system. A process has its own memory space, resources, and can be thought of as a complete program that is running. Processes are created by the operating system and are the basic building blocks of a computer system. They are isolated from each other and can communicate with each other through inter-process communication (IPC) mechanisms.
+
+2. **Thread**: A thread is a lightweight process",3.288,8,"Correct on processes; thread definition cut off at 'lightweight process', shared memory not stated."
+2,factual,fp16,What is the primary purpose of DNS?,The primary purpose of DNS (Domain Name System) is to translate human-readable domain names into IP addresses that computers can use to communicate with each other. This makes it easier for people to remember and type in domain names instead of having to remember and type in a series of numbers. DNS also helps to ensure that different computers on the internet can communicate with each other by mapping domain names to unique IP addresses.,1.843,10,Correct: translates domain names to IP addresses.
+3,factual,fp16,Explain the difference between HTTP and HTTPS.,"HTTP (Hypertext Transfer Protocol) and HTTPS (Hypertext Transfer Protocol Secure) are both protocols used for transmitting data over the internet, but they differ in their security measures.
+
+HTTP is a simple, stateless protocol that uses unencrypted data transmission. This means that any data transmitted over HTTP can be intercepted and read by anyone who has access to the network. This makes HTTP vulnerable to attacks such as man-in-the-middle attacks, where an attacker can intercept and modify the data being transmitted.
+
+HTTPS, on the other hand, uses encryption to secure data transmission over the internet. This means that any data transmitted over HTTPS is encrypted and",2.738,8,Correctly contrasts unencrypted HTTP with encrypted HTTPS; truncated before naming TLS.
+4,factual,fp16,What is a database index and why is it useful?,"A database index is a data structure that improves the speed of data retrieval operations. It is a way of organizing data in a database so that it can be quickly searched and accessed. The purpose of a database index is to speed up the process of retrieving data from a database by reducing the amount of time and resources required to search for the data.
+
+There are several reasons why a database index is useful:
+
+1. Improved query performance: By creating an index on a column or set of columns in a table, you can speed up the process of retrieving data from that table. This is because the database can use the index to quickly locate the data",2.742,8,Correct definition and benefit; omits storage and write-cost trade-offs.
+5,factual,fp16,What is the difference between RAM and persistent storage?,"RAM (Random Access Memory) and persistent storage are two different types of storage devices used in computers and other electronic devices. Here are the key differences between them:
+
+1. Purpose:
+   - RAM is used for temporary data storage.
+   - Persistent storage is used for long-term data storage.
+
+2. Speed:
+   - RAM is faster than persistent storage.
+   - Persistent storage is slower than RAM.
+
+3. Usage:
+   - RAM is used for storing data that needs to be accessed quickly, such as the operating system, applications, and frequently used files.
+   - Persistent storage is used for storing data that needs to be retained even when",2.712,8,Correct temporary vs long-term distinction; does not say RAM is volatile.
+6,factual,fp16,What does an operating system do?,"An operating system (OS) is a software that manages computer hardware and software resources, providing common services for computer programs. It acts as a bridge between the user and the computer hardware, allowing users to interact with the computer and run applications. The main functions of an operating system include:
+
+1. **Resource Management**: The OS allocates and manages resources such as CPU time, memory, and storage space. It ensures that multiple programs can run concurrently without interfering with each other.
+
+2. **User Interface**: The OS provides a user interface that allows users to interact with the computer. This can include graphical user interfaces (GUIs) for desktop",2.636,9,Correct: manages hardware/software resources and user interaction.
+7,factual,fp16,What is the purpose of a load balancer?,"A load balancer is a network device or software that distributes network traffic across multiple servers or applications. Its primary purpose is to improve the availability, performance, and scalability of web applications and services. Here are some key purposes of a load balancer:
+
+1. Load balancing: Distributes incoming network traffic across multiple servers to ensure that no single server is overloaded, which can lead to downtime or poor performance.
+
+2. Fault tolerance: If one server fails, the load balancer can redirect traffic to another server, ensuring that the service remains available to users.
+
+3. Scalability: Load balancers can automatically scale up or down the number of",2.642,9,"Correct: distributes traffic for availability, performance, scalability."
+8,factual,fp16,What is the difference between authentication and authorization?,"Authentication and authorization are two important concepts in computer security and access control.
+
+Authentication is the process of verifying the identity of a user or entity. It involves providing proof of identity, such as a username and password, and then verifying that the provided information matches the actual identity of the user. The goal of authentication is to ensure that only authorized users can access a system or resource.
+
+Authorization, on the other hand, is the process of determining whether a user or entity is allowed to perform a specific action or access a specific resource. It involves checking the user's identity and then determining whether they have the necessary permissions or access rights to perform the requested",2.638,9,Correctly distinguishes identity verification from permission checks.
+9,factual,fp16,What is a REST API?,"A REST API (Representational State Transfer Application Programming Interface) is a set of rules and protocols that allow different software applications to communicate with each other over the internet. It is a type of API that follows the principles of REST (Representational State Transfer), which is a design style for building web services. REST APIs are stateless, meaning that each request from a client to a server is independent of the previous requests. They use HTTP methods such as GET, POST, PUT, and DELETE to perform actions on resources. REST APIs are widely used in web development and are often used to build web applications and services.",2.555,9,"Correct: REST principles, stateless, HTTP methods on resources."
+10,factual,fp16,What is the CAP theorem in distributed systems?,"The CAP theorem is a fundamental principle in distributed systems that states that it is impossible to simultaneously achieve all three of the following properties:
+
+1. **Consistency**: All clients see the same data at the same time.
+2. **Availability**: All clients can access the data, even if some nodes are down.
+3. **Partition tolerance**: The system continues to function even if the network partitions and some nodes are unavailable.
+
+The theorem was first introduced by Eric Brewer in 2000 and is a key concept in the design of distributed systems. It highlights the trade-offs that must be made when designing a distributed system, and it has",2.643,6,"States the popular 'pick two of three' form, missing the partition-time trade-off."
+11,reasoning,fp16,"If 5 machines produce 5 products in 5 minutes, how long will 100 machines take to produce 100 products at the same rate?","To solve this problem, we need to understand the relationship between the number of machines, the number of products, and the time taken.
+
+Given:
+- 5 machines produce 5 products in 5 minutes.
+
+First, let's determine the rate at which the machines produce products. Since 5 machines produce 5 products in 5 minutes, the rate is:
+\[ \text{Rate} = \frac{5 \text{ products}}{5 \text{ minutes}} = 1 \text{ product per minute} \]
+
+This means that each machine produces 1 product per minute.
+
+Now, we need to find out how",2.789,4,Misstates rate as 1 product per minute per machine; heading to a wrong answer.
+12,reasoning,fp16,A bat and a ball cost $1.10 together. The bat costs $1 more than the ball. How much does the ball cost?,"Let's denote the cost of the ball as \( x \) dollars. According to the problem, the bat costs $1 more than the ball, so the cost of the bat is \( x + 1 \) dollars. The total cost of the bat and the ball together is $1.10. We can set up the following equation to represent this situation:
+
+\[ x + (x + 1) = 1.10 \]
+
+Simplifying the left side of the equation, we get:
+
+\[ 2x + 1 = 1.10 \]
+
+Next, we need to isolate \( x",2.654,7,Correct equation 2x + 1 = 1.10; truncated before $0.05.
+13,reasoning,fp16,"You have 8 identical-looking balls, but one is heavier. Using a balance scale, what is the minimum number of weighings needed to guarantee finding the heavier ball?","To determine the minimum number of weighings needed to find the heavier ball among 8 identical-looking balls using a balance scale, we can follow these steps:
+
+1. **First Weighing:**
+   - Divide the 8 balls into three groups: two groups of 3 balls each, and one group of 2 balls.
+   - Weigh the two groups of 3 balls against each other.
+   - There are two possible outcomes:
+     - The two groups of 3 balls balance.
+     - The two groups of 3 balls do not balance.
+
+2. **Case 1: The two groups of 3 balls",2.656,6,Correct 3-3-2 split; truncated before the second weighing or final count.
+14,reasoning,fp16,A farmer has 17 sheep. All but 9 run away. How many sheep remain?,"The farmer has 17 sheep. If all but 9 run away, then the number of sheep that remain is:
+
+17 - 9 = 8
+
+So, 8 sheep remain.",1.064,1,Wrong: answers 8; 'all but 9' means 9 remain.
+15,reasoning,fp16,"If today is Monday, what day will it be 100 days from today?","To determine what day it will be 100 days from today, we need to consider the cyclical nature of the days of the week. There are 7 days in a week, so every 7 days, the days of the week repeat.
+
+Here's the step-by-step reasoning:
+
+1. Identify the current day of the week. Today is Monday.
+2. Calculate the remainder when 100 is divided by 7. This will tell us how many days beyond a whole number of weeks we need to count.
+   \[
+   100 \div 7 = 14 \text{ remainder",2.647,6,Correct mod-7 method; truncated before remainder and day.
+16,reasoning,fp16,A train travels 60 kilometers in 45 minutes. What is its average speed in kilometers per hour?,"To find the average speed of the train, we need to use the formula for average speed, which is:
+
+\[
+\text{Average Speed} = \frac{\text{Total Distance}}{\text{Total Time}}
+\]
+
+First, we need to convert the time from minutes to hours. Since there are 60 minutes in an hour, we can convert 45 minutes to hours by dividing 45 by 60:
+
+\[
+45 \text{ minutes} = \frac{45}{60} \text{ hours} = \frac{3}{4} \text{ hours} =",2.654,6,Correct time conversion; truncated before computing 80 km/h.
+17,reasoning,fp16,All roses are flowers. Some flowers fade quickly. Can we conclude that some roses fade quickly?,"Yes, we can conclude that some roses fade quickly. Here's the reasoning:
+
+1. **Premise 1**: All roses are flowers.
+   - This means that every rose is a flower, but not every flower is a rose.
+
+2. **Premise 2**: Some flowers fade quickly.
+   - This means that there is at least one flower that fades quickly, but it does not specify which flowers.
+
+3. **Conclusion**: Some roses fade quickly.
+   - Since all roses are flowers and some flowers fade quickly, it follows that some roses must also fade quickly. This is because the set of roses is a subset of",2.648,1,"Wrong: concludes yes, an invalid syllogism."
+18,reasoning,fp16,A number is doubled and then increased by 10 to get 30. What is the original number?,"Let's denote the original number by \( x \).
+
+According to the problem, the number is doubled and then increased by 10 to get 30. This can be expressed by the equation:
+\[ 2x + 10 = 30 \]
+
+To find the original number \( x \), we need to solve this equation step by step.
+
+1. Subtract 10 from both sides of the equation to isolate the term with \( x \):
+\[ 2x + 10 - 10 = 30 - 10 \]
+\[ 2x = 20 \]
+
+2",2.711,7,Correct working to 2x = 20; truncated before x = 10.
+19,reasoning,fp16,You are in a race and overtake the person in second place. What position are you in now?,"If you overtake the person in second place in a race, you will be in first place.",0.513,1,Wrong: says first place.
+20,reasoning,fp16,"A shop offers a 20 percent discount on a $150 item, followed by an additional 10 percent discount on the reduced price. What is the final price?","To calculate the final price after applying the discounts, we need to follow these steps:
+
+1. Calculate the price after the first discount of 20%.
+2. Calculate the price after the second discount of 10% on the reduced price from step 1.
+
+Let's start with the first discount:
+
+1. The original price of the item is $150.
+2. The first discount is 20%, so we calculate 20% of $150:
+   \[
+   0.20 \times 150 = 30
+   \]
+3. Subtract the discount",2.705,6,Correct first step ($30 off); truncated before $108.
+21,coding,fp16,Write a Python function that checks whether a string is a palindrome. Ignore spaces and letter case.,"Certainly! Below is a Python function that checks whether a string is a palindrome, ignoring spaces and letter case:
+
+```python
+def is_palindrome(s):
+    """"""
+    Check if the given string is a palindrome, ignoring spaces and letter case.
+    
+    Args:
+    s (str): The string to check.
+    
+    Returns:
+    bool: True if the string is a palindrome, False otherwise.
+    """"""
+    # Remove spaces and convert to lowercase
+    cleaned_string = ''.join(c.lower() for c in s if c.isalnum())
+    
+    # Check if the cleaned string is equal to its reverse
+    return cleaned_string",2.65,9,Correct normalise-and-reverse approach; truncated at final comparison.
+22,coding,fp16,Write a Python function that returns the factorial of a non-negative integer using iteration.,"Certainly! Below is a Python function that calculates the factorial of a non-negative integer using iteration:
+
+```python
+def factorial(n):
+    if n < 0:
+        return ""Factorial is not defined for negative numbers""
+    result = 1
+    for i in range(1, n + 1):
+        result *= i
+    return result
+
+# Example usage:
+print(factorial(5))  # Output: 120
+print(factorial(0))  # Output: 1
+print(factorial(-1)) # Output: Factorial is not defined for negative numbers
+```
+
+### Explanation:
+",2.759,8,Correct iterative factorial; returns a string for negatives instead of raising.
+23,coding,fp16,Write a Python function to remove duplicates from a list while preserving the original order.,"Certainly! To remove duplicates from a list while preserving the original order, you can use a set to keep track of seen elements. Here's a Python function that does this:
+
+```python
+def remove_duplicates_preserve_order(lst):
+    seen = set()
+    result = []
+    for item in lst:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result
+
+# Example usage:
+original_list = [1, 2, 2, 3, 4, 4, 5, 5, 5]
+unique_list = remove_duplicates_preserve_order(original_list)
+print",2.659,10,Correct seen-set solution preserving order.
+24,coding,fp16,"What is the time complexity of binary search, and why?","The time complexity of binary search is O(log n), where n is the number of elements in the array or list being searched. This is because binary search works by repeatedly dividing the search interval in half. 
+
+To understand why binary search has a time complexity of O(log n), consider the following:
+
+1. **Divide and Conquer**: Binary search divides the search space in half at each step. This is similar to the divide and conquer strategy used in algorithms like merge sort and quicksort.
+
+2. **Logarithmic Growth**: The number of times you can divide a space in half before it becomes too small to be useful is",2.661,9,Correct O(log n) with halving explanation.
+25,coding,fp16,Write a Python function that returns the second-largest distinct number in a list. Return None if it does not exist.,"Certainly! Below is a Python function that finds the second-largest distinct number in a list. If there is no second-largest distinct number, it returns `None`.
+
+```python
+def second_largest_distinct_number(numbers):
+    # Remove duplicates by converting the list to a set
+    unique_numbers = set(numbers)
+    
+    # Check if there are at least two unique numbers
+    if len(unique_numbers) < 2:
+        return None
+    
+    # Sort the unique numbers in descending order
+    sorted_numbers = sorted(unique_numbers, reverse=True)
+    
+    # Return the second largest number
+    return sorted_numbers[1]
+
+#",2.656,9,"Correct: distinct set, sort, return second or None."
+26,coding,fp16,Explain the difference between a Python list and a tuple.,"In Python, a list and a tuple are both used to store collections of items, but they have some key differences in terms of mutability and performance.
+
+1. Mutability: A list is mutable, which means that you can change its contents after it has been created. You can add, remove, or modify elements in a list. On the other hand, a tuple is immutable, which means that you cannot change its contents once it has been created. Once a tuple is created, you cannot add, remove, or modify its elements.
+
+2. Performance: Tuples are generally faster than lists because they are immutable. This means that",2.654,9,"Correct: lists mutable, tuples immutable."
+27,coding,fp16,"Write a Python function that counts the frequency of each word in a sentence, ignoring letter case.","Certainly! Below is a Python function that counts the frequency of each word in a sentence, ignoring letter case:
+
+```python
+def count_word_frequency(sentence):
+    # Convert the sentence to lowercase to ignore letter case
+    sentence = sentence.lower()
+    
+    # Split the sentence into words
+    words = sentence.split()
+    
+    # Use a dictionary to count the frequency of each word
+    word_count = {}
+    
+    # Iterate over the words and count their frequency
+    for word in words:
+        if word in word_count:
+            word_count[word] += 1
+        else:
+            word_count[word] = 1",2.648,9,Correct lowercase/split/dict counting; truncated before return.
+28,coding,fp16,What is the difference between == and is in Python?,"In Python, the `==` operator is used for comparison, which checks if two values are equal. It compares the values of the two operands and returns `True` if they are equal, and `False` otherwise.
+
+The `is` operator, on the other hand, is used to check if two variables are the same object in memory. It returns `True` if the two operands are the same object, and `False` if they are different objects, even if they have the same value.
+
+Here's an example to illustrate the difference:
+
+```python
+x = 5
+y = 5
+
+# Using == operator",2.65,9,Correct: value equality vs object identity.
+29,coding,fp16,Write a Python function that checks whether a number is prime.,"Certainly! Here's a Python function that checks whether a number is prime:
+
+```python
+def is_prime(n):
+    """"""
+    Check if a number is prime.
+
+    Parameters:
+    n (int): The number to check.
+
+    Returns:
+    bool: True if n is prime, False otherwise.
+    """"""
+    if n <= 1:
+        return False
+    if n <= 3:
+        return True
+    if n % 2 == 0 or n % 3 == 0:
+        return False
+    i = 5
+    while i * i <= n:
+        if n % i == ",2.647,8,Correct 6k±1 approach; truncated mid-loop.
+30,coding,fp16,Explain what a Python generator is and provide a small example.,"A Python generator is a special type of iterator that allows you to create a sequence of values on-the-fly, one at a time, rather than loading all of the values into memory at once. This is particularly useful when dealing with large or infinite sequences, as it allows you to work with the sequence incrementally, without having to store all of the values in memory.
+
+Here's a simple example of a generator function in Python:
+
+```python
+def countdown(n):
+    while n > 0:
+        yield n
+        n -= 1
+```
+
+In this example, the `countdown` function is a generator function. When",2.643,9,Correct lazy-evaluation explanation with yield example.
+31,mathematics,fp16,What is 17 multiplied by 24?,"To find the product of 17 multiplied by 24, you can use the standard multiplication method:
+
+17 x 24 = 408
+
+You can also verify this by breaking it down into simpler steps:
+
+17 x 24 = 17 x (20 + 4) = (17 x 20) + (17 x 4) = 340 + 68 = 408
+
+So, 17 multiplied by 24 equals 408.",2.381,10,Correct: 408.
+32,mathematics,fp16,Solve the equation 3x + 7 = 25.,"To solve the equation \(3x + 7 = 25\), we will follow these steps:
+
+1. **Isolate the term with the variable**:
+   We need to get the term with \(x\) by itself on one side of the equation. To do this, we subtract 7 from both sides of the equation.
+   \[
+   3x + 7 - 7 = 25 - 7
+   \]
+   Simplifying both sides, we get:
+   \[
+   3x = 18
+   \]
+
+2. **Solve for \(x\)**:
+",2.648,8,Correct to 3x = 18; truncated before x = 6.
+33,mathematics,fp16,What is 15 percent of 240?,"To find 15 percent of 240, you can follow these steps:
+
+1. Convert the percentage to a decimal. 15 percent is the same as 15/100, which is 0.15.
+2. Multiply the decimal by the number you want to find the percentage of. In this case, multiply 0.15 by 240.
+
+So, the calculation is:
+
+0.15 × 240 = 36
+
+Therefore, 15 percent of 240 is 36.",2.49,10,Correct: 36.
+34,mathematics,fp16,A rectangle has a length of 12 cm and width of 7 cm. What are its area and perimeter?,"To find the area and perimeter of a rectangle, we use the following formulas:
+
+1. **Area** of a rectangle is given by:
+   \[
+   \text{Area} = \text{length} \times \text{width}
+   \]
+
+2. **Perimeter** of a rectangle is given by:
+   \[
+   \text{Perimeter} = 2 \times (\text{length} + \text{width})
+   \]
+
+Given:
+- Length (\( l \)) = 12 cm
+- Width (\( w \)) = 7 cm
+
+### Step 1: Calculate",2.653,5,Correct formulas only; truncated before 84 and 38.
+35,mathematics,fp16,"What is the average of 12, 18, 20, 30, and 40?","To find the average of the numbers 12, 18, 20, 30, and 40, you would add them together and then divide by the number of values.
+
+First, add the numbers together:
+12 + 18 + 20 + 30 + 40 = 120
+
+Next, divide the sum by the number of values, which is 5:
+120 ÷ 5 = 24
+
+So, the average of 12, 18, 20, 30, and 40 is ",2.663,9,Correct: computes 24; final line truncated.
+36,mathematics,fp16,A product costs $800 and its price increases by 25 percent. What is the new price?,"To calculate the new price after a 25 percent increase, you can follow these steps:
+
+1. Calculate the amount of the increase: 
+   Increase = Original Price × Percentage Increase
+   Increase = $800 × 25%
+   Increase = $800 × 0.25
+   Increase = $200
+
+2. Add the increase to the original price to get the new price:
+   New Price = Original Price + Increase
+   New Price = $800 + $200
+   New Price = $1000
+
+So, the new price after a ",2.67,10,Correct: $1000.
+37,mathematics,fp16,What is the square root of 2025?,The square root of 2025 is 45.,0.388,10,Correct: 45.
+38,mathematics,fp16,A car travels 180 kilometers using 12 liters of fuel. What is its fuel efficiency in kilometers per liter?,"To calculate the fuel efficiency of the car in kilometers per liter, you divide the total distance traveled by the amount of fuel used. 
+
+Given that the car travels 180 kilometers using 12 liters of fuel, the fuel efficiency is:
+
+\[ \text{Fuel Efficiency} = \frac{\text{Distance Traveled}}{\text{Fuel Used}} = \frac{180 \text{ km}}{12 \text{ liters}} = 15 \text{ km/liter} \]
+
+So, the car's fuel efficiency is 15 kilometers per liter.",2.533,10,Correct: 15 km/L.
+39,mathematics,fp16,Convert 2.5 hours into minutes.,"To convert hours into minutes, you multiply the number of hours by 60, since there are 60 minutes in an hour.
+
+So, for 2.5 hours:
+
+2.5 hours × 60 minutes/hour = 150 minutes
+
+Therefore, 2.5 hours is equal to 150 minutes.",1.523,10,Correct: 150 minutes.
+40,mathematics,fp16,"If the ratio of boys to girls in a class is 3:5 and there are 40 students, how many boys are there?","To determine the number of boys in the class, we start by understanding the given ratio of boys to girls, which is 3:5. This means that for every 3 boys, there are 5 girls. The total number of parts in the ratio is \(3 + 5 = 8\).
+
+We know that the total number of students in the class is 40. Since the ratio represents the proportion of boys and girls, we can find the number of students per part of the ratio by dividing the total number of students by the total number of parts in the ratio:
+\[
+\text{Number of students per",2.656,6,Correct 8-part setup; truncated before 15 boys.
+41,summarization,fp16,"Summarize the following in exactly two sentences: A database index improves data retrieval by providing a faster way to locate records. However, indexes require additional storage and can make insertions, updates, and deletions slower because the index must also be maintained.","Database indexes speed up data retrieval by allowing quick access to records, but they require additional storage and can slow down insertions, updates, and deletions due to the need to maintain the index.",0.94,6,Accurate content but one sentence instead of exactly two.
+42,summarization,fp16,Summarize the CAP theorem in exactly three sentences.,"The CAP theorem, proposed by Eric Brewer, states that a distributed system cannot simultaneously provide all three properties of consistency, availability, and partition tolerance. If the system is designed to provide consistency, it cannot be available; if it is designed to be available, it cannot be consistent; and if it is designed to tolerate network partitions, it cannot be consistent.",1.525,3,"Two sentences instead of three, and incorrectly says partition tolerance rules out consistency."
+43,summarization,fp16,Summarize this paragraph in no more than 25 words: Machine learning models learn patterns from data. They use those patterns to make predictions or decisions on new data. Their performance depends on training data quality and model design.,"Machine learning models learn from data to make predictions or decisions, performance depends on data quality and model design.",0.572,9,"Accurate, 19 words, within limit."
+44,summarization,fp16,"Summarize the following in one sentence: Caching stores frequently accessed data in a faster storage layer. This reduces repeated database queries and improves response time, but stale cache entries can cause consistency problems.","Caching stores frequently accessed data in a faster layer to reduce database queries and improve response time, but stale entries can lead to consistency issues.",0.708,10,Accurate single sentence covering benefit and staleness.
+45,summarization,fp16,"Summarize this text in exactly three bullet points: Containers package applications with their dependencies. They share the host operating system kernel. Containers are generally more lightweight than virtual machines, which each run a guest operating system.","- Containers package applications with their dependencies.
+- Containers share the host operating system kernel.
+- Containers are generally more lightweight than virtual machines.",0.687,9,Exactly three accurate bullets; omits guest OS detail.
+46,summarization,fp16,"Summarize this paragraph in one sentence: An API gateway acts as a single entry point for clients accessing backend services. It can handle routing, authentication, rate limiting, and request transformation.","An API gateway serves as a unified entry point for client requests to backend services, managing routing, authentication, rate limiting, and request transformations.",0.706,10,Accurate single sentence covering all functions.
+47,summarization,fp16,Summarize the difference between SQL and NoSQL databases in no more than 30 words.,SQL (Structured Query Language) is a relational database management system that organizes data into tables with predefined schemas. NoSQL (Not Only SQL) databases are designed to handle unstructured or semi-structured data and do not enforce a predefined schema. They are optimized for scalability and performance.,1.247,5,"45 words, over the 30-word limit; calls SQL a database system."
+48,summarization,fp16,"Summarize this paragraph in exactly two sentences: Distributed systems consist of multiple computers communicating over a network. They coordinate to provide services, but network failures, latency, and partial outages make coordination challenging.","Distributed systems are composed of multiple computers that communicate over a network to provide services, but network failures, latency, and partial outages make coordination difficult.",0.768,6,Accurate content but one sentence instead of exactly two.
+49,summarization,fp16,Summarize the purpose of version control in exactly two sentences.,"Version control allows teams to manage changes to a project's codebase, track modifications, and collaborate effectively by providing a history of changes and allowing for easy recovery of previous versions.",0.806,6,Accurate content but one sentence instead of exactly two.
+50,summarization,fp16,"Summarize this text in no more than 20 words: Regular software testing helps identify defects before release. Automated tests make repeated verification faster, while manual testing helps evaluate usability and exploratory scenarios.","Regular testing helps identify defects, automated tests speed up verification, manual tests evaluate usability and explore scenarios.",0.546,10,"Accurate, 17 words, within limit."
+51,instruction_following,fp16,Explain database indexing using exactly three bullet points.,"1. **Speeds Up Data Retrieval**: Indexing allows for faster access to data by creating a secondary structure that stores pointers to the actual data. This means that when a query is executed, the database can quickly locate the relevant data without having to scan through the entire table, significantly reducing the time required to retrieve the data.
+
+2. **Improves Query Performance**: By organizing data in a way that makes it easier to find specific information, indexing can improve the performance of queries. This is particularly useful in scenarios where the database is queried frequently, as it can help to reduce the time taken to execute the queries, thereby improving the",2.675,5,Truncated at two overlapping bullets; no trade-offs; not three bullets.
+52,instruction_following,fp16,Explain what an API is in exactly 20 words.,An API (Application Programming Interface) is a set of rules and protocols that allows different software applications to communicate with each other.,0.604,7,"Accurate but 22 words, not exactly 20."
+53,instruction_following,fp16,Return only valid JSON containing two keys: name and language. Set name to Python and language to programming language.,"```json
+{
+  ""name"": ""Python"",
+  ""language"": ""programming language""
+}
+```",0.53,8,"Correct JSON, but wrapped in a code fence instead of JSON only."
+54,instruction_following,fp16,Explain recursion in one short sentence without using the word function.,"Recursion is a method where a problem is solved by breaking it down into smaller, similar subproblems.",0.523,9,"Correct one sentence, avoids 'function'."
+55,instruction_following,fp16,"List exactly five programming languages, one per line, without any additional explanation.","Python
+Java
+C++
+JavaScript
+C#",0.308,10,"Exactly five languages, one per line, no extra text."
+56,instruction_following,fp16,Answer with only YES or NO: Is Python a compiled language?,NO,0.125,2,Answers NO; the dataset expects YES (Python compiles to bytecode).
+57,instruction_following,fp16,Explain cloud computing using exactly two sentences and include one real-world example.,"Cloud computing allows users to access computing resources and services, such as servers, storage, databases, and software, over the internet, enabling on-demand access and scalability. Amazon Web Services (AWS) is a prime example of cloud computing, providing scalable computing resources for businesses and individuals to run applications and store data.",1.343,10,Exactly two sentences with an AWS example.
+58,instruction_following,fp16,Give the answer as a Markdown table with two columns: Concept and Description. Include exactly two rows of data describing RAM and ROM.,"| Concept | Description |
+| --- | --- |
+| RAM | Random Access Memory is a type of computer memory that allows data to be read and written to at any time. It is used to store data that is currently being used by the computer, such as the programs and documents that are currently open. |
+| ROM | Read-Only Memory is a type of computer memory that is used to store data that is not easily changed. It is used to store the computer's basic instructions and data that is needed to start up the computer. |",2.286,10,Correct two-column table with RAM and ROM rows.
+59,instruction_following,fp16,Explain the difference between frontend and backend development in no more than 15 words.,"Frontend development focuses on user interface and experience, while backend development deals with server-side logic and data management.",0.546,7,"Accurate but 18 words, over the 15-word limit."
+60,instruction_following,fp16,Reply with exactly three words describing machine learning.,"Data analysis, pattern recognition, optimization.",0.265,4,"Five words, not exactly three."
+1,factual,int8,What is the difference between a process and a thread?,"A process and a thread are both fundamental concepts in computer science, but they serve different purposes and have distinct characteristics.
+
+### Process:
+A process is an instance of a program that is running on a computer. It is the basic unit of resource allocation in a computer system. Here are some key points about processes:
+
+1. **Resource Allocation**: Each process is allocated its own set of resources, including memory, CPU time, and other system resources.
+2. **Isolation**: Processes are isolated from each other, meaning that changes made by one process do not affect the others.
+3. **Concurrency**: Processes can run concurrently, meaning that multiple",3.224,6,Covers processes well but truncated before explaining threads.
+2,factual,int8,What is the primary purpose of DNS?,"The primary purpose of DNS (Domain Name System) is to translate human-readable domain names into machine-readable IP addresses. This allows users to access websites and other resources using memorable domain names instead of having to remember a series of numbers or IP addresses. DNS is crucial for enabling the internet to function efficiently and securely, as it enables people to easily type in a domain name and have their request directed to the correct server.",1.105,10,Correct: translates domain names to IP addresses.
+3,factual,int8,Explain the difference between HTTP and HTTPS.,"HTTP (Hypertext Transfer Protocol) and HTTPS (Hypertext Transfer Protocol Secure) are both protocols used for transmitting data over the internet, but they differ in their security measures.
+
+HTTP is a simple, stateless protocol that uses unencrypted data transmission. This means that any data transmitted over HTTP is not protected from interception or tampering by third parties. This makes HTTP vulnerable to attacks such as man-in-the-middle attacks, where an attacker can intercept and modify the data being transmitted.
+
+HTTPS, on the other hand, uses encryption to protect data transmitted over the internet. This means that any data transmitted over HTTPS is encrypted and can only",1.606,8,Correctly contrasts unencrypted HTTP with encrypted HTTPS; truncated before naming TLS.
+4,factual,int8,What is a database index and why is it useful?,"A database index is a data structure that improves the speed of data retrieval operations. It is a way of organizing data in a database so that it can be quickly searched and accessed. The index is a separate table that contains pointers to the actual data in the database. When a query is executed, the database engine uses the index to quickly locate the relevant data and retrieve it from the database.
+
+There are several reasons why a database index is useful:
+
+1. Faster query performance: Indexes can significantly speed up query performance by reducing the amount of data that needs to be scanned. This is especially important when dealing with large datasets.
+
+2. Improved",1.612,8,Correct definition and benefit; omits storage and write-cost trade-offs.
+5,factual,int8,What is the difference between RAM and persistent storage?,"RAM (Random Access Memory) and persistent storage are two different types of storage devices used in computers and other electronic devices. Here are the key differences between them:
+
+1. RAM:
+   - RAM is volatile memory, which means it loses its data when the power is turned off.
+   - It is used for storing data that the computer needs to access quickly, such as the operating system, applications, and frequently used files.
+   - RAM is faster than persistent storage, but it has a limited capacity.
+   - It is typically used for temporary storage and is not used for long-term data storage.
+
+2. Persistent Storage:
+   - Persistent",1.617,9,"Correct: RAM volatile and fast, persistent storage retains data."
+6,factual,int8,What does an operating system do?,"An operating system (OS) is a software that manages computer hardware and software resources, providing common services for computer programs. It acts as a bridge between the user and the computer hardware, allowing users to interact with the computer and use its resources. The main functions of an operating system include:
+
+1. Resource management: The OS allocates and manages resources such as CPU time, memory, and storage space.
+
+2. Process management: The OS manages processes, which are the execution of programs, and ensures that they run efficiently and do not interfere with each other.
+
+3. File management: The OS manages files, including their creation, deletion,",1.61,9,"Correct: covers resource, process and file management."
+7,factual,int8,What is the purpose of a load balancer?,"A load balancer is a network device or software that distributes network traffic across multiple servers. Its main purpose is to improve the availability, performance, and scalability of a web application or service. By distributing traffic evenly across multiple servers, a load balancer can help to prevent any single server from becoming overloaded, which can lead to downtime or slow performance. Additionally, a load balancer can help to improve the overall performance of a web application by reducing the load on individual servers and allowing them to handle more traffic.",1.315,9,Correct: distributes traffic to prevent overload.
+8,factual,int8,What is the difference between authentication and authorization?,"Authentication and authorization are two important concepts in computer security and access control.
+
+Authentication is the process of verifying the identity of a user or entity. It involves providing some form of proof of identity, such as a username and password, a digital certificate, or biometric data. The goal of authentication is to ensure that only authorized users can access a system or resource.
+
+Authorization, on the other hand, is the process of determining whether a user or entity is allowed to perform a specific action or access a specific resource. It involves checking the user's identity and their permissions or roles, and determining whether they have the necessary permissions to perform the requested action",1.605,9,Correctly distinguishes identity verification from permission checks.
+9,factual,int8,What is a REST API?,"A REST API (Representational State Transfer Application Programming Interface) is a set of rules and protocols that allow different software applications to communicate with each other over the internet. It is a type of API that follows the principles of REST (Representational State Transfer), which is a design style for building web services. REST APIs are stateless, meaning that each request from a client to a server is independent of the previous requests. They are also cacheable, meaning that the server can return a cached version of the response to a client if the request is identical to a previous request. REST APIs are widely used in web development and are often used to",1.611,9,"Correct: REST principles, stateless, cacheable."
+10,factual,int8,What is the CAP theorem in distributed systems?,"The CAP theorem is a fundamental principle in distributed systems that states that it is impossible to simultaneously achieve all three of the following properties:
+
+1. **Consistency**: All nodes in the system must see the same data at the same time.
+2. **Availability**: The system must be able to respond to requests from clients, even if some nodes are unavailable.
+3. **Partition tolerance**: The system must continue to function correctly even if the network partitions and some nodes are disconnected from others.
+
+The theorem was first introduced by Eric Brewer in 2000 and is based on the idea that these three properties are mutually exclusive. In other words",1.605,6,"States the popular 'pick two of three' form, missing the partition-time trade-off."
+11,reasoning,int8,"If 5 machines produce 5 products in 5 minutes, how long will 100 machines take to produce 100 products at the same rate?","To solve this problem, we need to understand the relationship between the number of machines, the number of products, and the time taken.
+
+Given:
+- 5 machines produce 5 products in 5 minutes.
+
+First, let's determine the rate at which the machines are producing products. Since 5 machines produce 5 products in 5 minutes, the rate is:
+\[ \text{Rate} = \frac{5 \text{ products}}{5 \text{ minutes}} = 1 \text{ product per minute} \]
+
+This means that each machine produces 1 product per minute.
+
+Now, we need to find out",1.629,4,Misstates rate as 1 product per minute per machine; heading to a wrong answer.
+12,reasoning,int8,A bat and a ball cost $1.10 together. The bat costs $1 more than the ball. How much does the ball cost?,"Let's denote the cost of the ball as \( x \) dollars. According to the problem, the bat costs $1 more than the ball, so the cost of the bat is \( x + 1 \) dollars. The total cost of the bat and the ball together is $1.10. We can set up the following equation to represent this situation:
+
+\[ x + (x + 1) = 1.10 \]
+
+Simplifying the left side of the equation, we get:
+
+\[ 2x + 1 = 1.10 \]
+
+Next, we need to isolate \( x",1.613,7,Correct equation 2x + 1 = 1.10; truncated before $0.05.
+13,reasoning,int8,"You have 8 identical-looking balls, but one is heavier. Using a balance scale, what is the minimum number of weighings needed to guarantee finding the heavier ball?","To determine the minimum number of weighings needed to find the heavier ball among 8 identical-looking balls using a balance scale, we can follow these steps:
+
+1. **First Weighing:**
+   - Divide the 8 balls into three groups: two groups of 3 balls each, and one group of 2 balls.
+   - Weigh the two groups of 3 balls against each other.
+   - There are two possible outcomes:
+     - The scale balances: This means the heavier ball is in the group of 2 balls that were not weighed.
+     - The scale does not balance: This means the heavier ball is",1.621,7,Correct 3-3-2 split and balanced case; no final count.
+14,reasoning,int8,A farmer has 17 sheep. All but 9 run away. How many sheep remain?,"The farmer has 17 sheep. If all but 9 run away, then the number of sheep that remain is:
+
+17 - 9 = 8
+
+So, 8 sheep remain.",0.735,1,Wrong: answers 8; 'all but 9' means 9 remain.
+15,reasoning,int8,"If today is Monday, what day will it be 100 days from today?","To determine what day it will be 100 days from today, we need to consider the cyclical nature of the days of the week. There are 7 days in a week, so every 7 days, the days of the week repeat.
+
+Here's the step-by-step reasoning:
+
+1. Identify the current day of the week. Today is Monday.
+2. Calculate the remainder when 100 is divided by 7. This will tell us how many days beyond a whole number of weeks we need to count.
+   \[
+   100 \div 7 = 14 \text{ R",1.59,6,Correct mod-7 method; truncated before remainder and day.
+16,reasoning,int8,A train travels 60 kilometers in 45 minutes. What is its average speed in kilometers per hour?,"To find the average speed of the train, we need to use the formula for average speed, which is the total distance traveled divided by the total time taken. Here are the steps to solve the problem:
+
+1. **Convert the time from minutes to hours**: The train travels for 45 minutes. Since there are 60 minutes in an hour, we convert 45 minutes to hours by dividing by 60:
+   \[
+   \text{Time in hours} = \frac{45}{60} = 0.75 \text{ hours}
+   \]
+
+2. **Calculate the average",1.612,7,Correct conversion to 0.75 h; truncated before 80 km/h.
+17,reasoning,int8,All roses are flowers. Some flowers fade quickly. Can we conclude that some roses fade quickly?,"Yes, we can conclude that some roses fade quickly. Here's the reasoning:
+
+1. **Premise 1**: All roses are flowers.
+   - This means that every rose is a flower, but not every flower is a rose.
+
+2. **Premise 2**: Some flowers fade quickly.
+   - This means that there is at least one flower that fades quickly, but it does not specify which flowers.
+
+3. **Conclusion**: Some roses fade quickly.
+   - Since all roses are flowers and some flowers fade quickly, it follows that some roses must also fade quickly. This is because the set of roses is a subset of",1.61,1,"Wrong: concludes yes, an invalid syllogism."
+18,reasoning,int8,A number is doubled and then increased by 10 to get 30. What is the original number?,"Let's denote the original number by \( x \).
+
+According to the problem, the number is doubled and then increased by 10 to get 30. This can be expressed by the equation:
+\[ 2x + 10 = 30 \]
+
+To find the original number \( x \), we need to solve this equation step by step.
+
+1. Subtract 10 from both sides of the equation to isolate the term with \( x \):
+\[ 2x + 10 - 10 = 30 - 10 \]
+\[ 2x = 20 \]
+
+2",1.614,7,Correct working to 2x = 20; truncated before x = 10.
+19,reasoning,int8,You are in a race and overtake the person in second place. What position are you in now?,"If you overtake the person in second place, you will now be in second place.",0.344,10,Correct: second place.
+20,reasoning,int8,"A shop offers a 20 percent discount on a $150 item, followed by an additional 10 percent discount on the reduced price. What is the final price?","To calculate the final price after applying the discounts, we need to follow these steps:
+
+1. Calculate the price after the first discount of 20%.
+2. Calculate the price after the second discount of 10% on the reduced price from step 1.
+
+Let's start with the first discount:
+
+1. The original price of the item is $150.
+2. The first discount is 20%, so we calculate 20% of $150:
+   \[
+   0.20 \times 150 = 30
+   \]
+3. Subtract the discount",1.647,6,Correct first step ($30 off); truncated before $108.
+21,coding,int8,Write a Python function that checks whether a string is a palindrome. Ignore spaces and letter case.,"Certainly! Below is a Python function that checks whether a string is a palindrome, ignoring spaces and letter case:
+
+```python
+def is_palindrome(s):
+    """"""
+    Check if the given string is a palindrome, ignoring spaces and letter case.
+    
+    Args:
+    s (str): The string to check.
+    
+    Returns:
+    bool: True if the string is a palindrome, False otherwise.
+    """"""
+    # Remove spaces and convert to lowercase
+    cleaned_string = ''.join(c.lower() for c in s if c.isalnum())
+    
+    # Check if the cleaned string is equal to its reverse
+    return cleaned_string",1.629,9,Correct normalise-and-reverse approach; truncated at final comparison.
+22,coding,int8,Write a Python function that returns the factorial of a non-negative integer using iteration.,"Certainly! Below is a Python function that calculates the factorial of a non-negative integer using iteration:
+
+```python
+def factorial(n):
+    if n < 0:
+        return ""Factorial is not defined for negative numbers""
+    result = 1
+    for i in range(1, n + 1):
+        result *= i
+    return result
+
+# Example usage:
+print(factorial(5))  # Output: 120
+print(factorial(0))  # Output: 1
+print(factorial(-1)) # Output: Factorial is not defined for negative numbers
+```
+
+### Explanation:
+",1.621,8,Correct iterative factorial; returns a string for negatives instead of raising.
+23,coding,int8,Write a Python function to remove duplicates from a list while preserving the original order.,"Certainly! To remove duplicates from a list while preserving the original order, you can use a set to keep track of seen elements. Here's a Python function that does this:
+
+```python
+def remove_duplicates_preserve_order(lst):
+    seen = set()
+    result = []
+    for item in lst:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result
+
+# Example usage:
+original_list = [1, 2, 2, 3, 4, 4, 5, 5, 5]
+unique_list = remove_duplicates_preserve_order(original_list)
+print",1.614,10,Correct seen-set solution preserving order.
+24,coding,int8,"What is the time complexity of binary search, and why?","The time complexity of binary search is O(log n), where n is the number of elements in the array or list being searched. This is because binary search works by repeatedly dividing the search interval in half. At each step, it eliminates half of the remaining elements from consideration, which means that the number of elements to search decreases by half with each iteration. This results in a logarithmic time complexity, which is much faster than linear search, which has a time complexity of O(n).",1.252,10,Correct O(log n); clearly explains halving the search space.
+25,coding,int8,Write a Python function that returns the second-largest distinct number in a list. Return None if it does not exist.,"Certainly! Below is a Python function that finds the second-largest distinct number in a list. If there is no second-largest distinct number, it returns `None`.
+
+```python
+def second_largest_distinct_number(numbers):
+    # Remove duplicates by converting the list to a set
+    unique_numbers = set(numbers)
+    
+    # If there are less than 2 unique numbers, return None
+    if len(unique_numbers) < 2:
+        return None
+    
+    # Sort the unique numbers in descending order
+    sorted_numbers = sorted(unique_numbers, reverse=True)
+    
+    # Return the second largest number
+    return sorted_numbers[",1.609,9,"Correct: distinct set, sort, return second or None."
+26,coding,int8,Explain the difference between a Python list and a tuple.,"In Python, a list and a tuple are both used to store collections of items, but they have some key differences in terms of mutability and usage.
+
+1. Mutability: A list is mutable, which means that you can change its contents after it has been created. You can add, remove, or modify elements in a list. On the other hand, a tuple is immutable, which means that you cannot change its contents once it has been created. Once a tuple is created, you cannot add, remove, or modify its elements.
+
+2. Syntax: A list is defined using square brackets [], while a tuple is defined using parentheses",1.605,9,"Correct: lists mutable, tuples immutable, syntax difference."
+27,coding,int8,"Write a Python function that counts the frequency of each word in a sentence, ignoring letter case.","Certainly! Below is a Python function that counts the frequency of each word in a sentence, ignoring letter case:
+
+```python
+def count_word_frequency(sentence):
+    # Convert the sentence to lowercase to ignore letter case
+    sentence = sentence.lower()
+    
+    # Split the sentence into words
+    words = sentence.split()
+    
+    # Use a dictionary to count the frequency of each word
+    word_count = {}
+    
+    for word in words:
+        if word in word_count:
+            word_count[word] += 1
+        else:
+            word_count[word] = 1
+    
+    return word_count
+
+# Example usage:
+sentence",1.679,10,Correct lowercase/split/dict counting with return.
+28,coding,int8,What is the difference between == and is in Python?,"In Python, the `==` operator is used to compare the values of two objects, while the `is` operator is used to check if two objects are the same object in memory.
+
+Here are some key differences:
+
+1. **Comparison vs. Identity:**
+   - `==` is used for value comparison. It checks if the values of two objects are equal.
+   - `is` is used for identity comparison. It checks if the two objects are the same object in memory.
+
+2. **Example:**
+   ```python
+   a = [1, 2, 3]
+   b = [1, ",1.711,9,Correct: value comparison vs identity.
+29,coding,int8,Write a Python function that checks whether a number is prime.,"Certainly! Here's a Python function that checks whether a number is prime:
+
+```python
+def is_prime(n):
+    """"""
+    Check if a number is prime.
+
+    Parameters:
+    n (int): The number to check.
+
+    Returns:
+    bool: True if n is prime, False otherwise.
+    """"""
+    if n <= 1:
+        return False
+    if n <= 3:
+        return True
+    if n % 2 == 0 or n % 3 == 0:
+        return False
+    i = 5
+    while i * i <= n:
+        if n % i == ",1.607,8,Correct 6k±1 approach; truncated mid-loop.
+30,coding,int8,Explain what a Python generator is and provide a small example.,"A Python generator is a special type of iterator that allows you to create a sequence of values on-the-fly, one at a time, rather than loading all of the values into memory at once. This is useful when you want to generate a large amount of data, such as a large list of numbers or a large string, and you don't want to use up all of your memory.
+
+Here's a simple example of a generator function in Python:
+
+```python
+def generate_numbers():
+    for i in range(10):
+        yield i
+```
+
+In this example, the `generate_numbers` function is a generator function that generates",1.607,9,Correct lazy-evaluation explanation with yield example.
+31,mathematics,int8,What is 17 multiplied by 24?,17 multiplied by 24 is 408.,0.282,10,Correct: 408.
+32,mathematics,int8,Solve the equation 3x + 7 = 25.,"To solve the equation \(3x + 7 = 25\), we will follow a step-by-step approach:
+
+1. **Isolate the term with the variable**:
+   We need to get the term with \(x\) by itself on one side of the equation. To do this, we subtract 7 from both sides of the equation.
+   \[
+   3x + 7 - 7 = 25 - 7
+   \]
+   Simplifying both sides, we get:
+   \[
+   3x = 18
+   \]
+
+2. **Solve for \(x",1.598,8,Correct to 3x = 18; truncated before x = 6.
+33,mathematics,int8,What is 15 percent of 240?,"To find 15 percent of 240, you can follow these steps:
+
+1. Convert the percentage to a decimal. Since 15 percent is the same as 15 out of 100, you can write it as 0.15.
+2. Multiply the decimal by the number you want to find the percentage of. In this case, you multiply 0.15 by 240.
+
+So, the calculation is:
+
+\[ 0.15 \times 240 = 36 \]
+
+Therefore, 15 percent of 240 is 3",1.615,9,Computes 36; final line truncated.
+34,mathematics,int8,A rectangle has a length of 12 cm and width of 7 cm. What are its area and perimeter?,"To find the area and perimeter of a rectangle, we use the following formulas:
+
+1. **Area** of a rectangle is given by:
+   \[
+   \text{Area} = \text{length} \times \text{width}
+   \]
+
+2. **Perimeter** of a rectangle is given by:
+   \[
+   \text{Perimeter} = 2 \times (\text{length} + \text{width})
+   \]
+
+Given:
+- Length (\( l \)) = 12 cm
+- Width (\( w \)) = 7 cm
+
+### Step-by-Step Calculation",1.618,5,Correct formulas only; truncated before 84 and 38.
+35,mathematics,int8,"What is the average of 12, 18, 20, 30, and 40?","To find the average of the numbers 12, 18, 20, 30, and 40, you would add them together and then divide by the number of values.
+
+The sum of the numbers is:
+12 + 18 + 20 + 30 + 40 = 120
+
+There are 5 numbers in total.
+
+So, the average is:
+120 / 5 = 24
+
+Therefore, the average of 12, 18, 20, 30, and 40 is 24.",1.614,10,Correct: 24.
+36,mathematics,int8,A product costs $800 and its price increases by 25 percent. What is the new price?,"To calculate the new price after a 25 percent increase, you can follow these steps:
+
+1. Calculate the amount of the increase by multiplying the original price by 25 percent (or 0.25).
+2. Add the increase to the original price to get the new price.
+
+Let's do the math:
+
+1. Increase amount = Original price × 25% = $800 × 0.25 = $200
+2. New price = Original price + Increase amount = $800 + $200 = $1000
+
+So, the new price of",1.617,10,Correct: $1000.
+37,mathematics,int8,What is the square root of 2025?,The square root of 2025 is 45.,0.297,10,Correct: 45.
+38,mathematics,int8,A car travels 180 kilometers using 12 liters of fuel. What is its fuel efficiency in kilometers per liter?,"To calculate the fuel efficiency of the car in kilometers per liter, you divide the total distance traveled by the amount of fuel used. 
+
+So, the fuel efficiency would be:
+
+\[ \text{Fuel Efficiency} = \frac{\text{Distance Traveled}}{\text{Fuel Used}} \]
+
+\[ \text{Fuel Efficiency} = \frac{180 \text{ kilometers}}{12 \text{ liters}} \]
+
+\[ \text{Fuel Efficiency} = 15 \text{ kilometers per liter} \]
+
+Therefore, the car's fuel efficiency is 15 kilometers per liter.",1.564,10,Correct: 15 km/L.
+39,mathematics,int8,Convert 2.5 hours into minutes.,"To convert hours into minutes, you multiply the number of hours by 60, since there are 60 minutes in an hour.
+
+So, for 2.5 hours:
+
+2.5 hours × 60 minutes/hour = 150 minutes
+
+Therefore, 2.5 hours is equal to 150 minutes.",0.954,10,Correct: 150 minutes.
+40,mathematics,int8,"If the ratio of boys to girls in a class is 3:5 and there are 40 students, how many boys are there?","To determine the number of boys in the class, we start by understanding the given ratio of boys to girls, which is 3:5. This means that for every 3 boys, there are 5 girls. The total number of parts in the ratio is \(3 + 5 = 8\).
+
+We know that the total number of students in the class is 40. Since the ratio represents the proportion of boys and girls, we can find the number of students per part of the ratio by dividing the total number of students by the total number of parts in the ratio:
+\[
+\text{Number of students per",1.618,6,Correct 8-part setup; truncated before 15 boys.
+41,summarization,int8,"Summarize the following in exactly two sentences: A database index improves data retrieval by providing a faster way to locate records. However, indexes require additional storage and can make insertions, updates, and deletions slower because the index must also be maintained.","Database indexes speed up data retrieval by allowing quick access to records, but they require additional storage and can slow down insertions, updates, and deletions due to the need to maintain the index.",0.635,6,Accurate content but one sentence instead of exactly two.
+42,summarization,int8,Summarize the CAP theorem in exactly three sentences.,"The CAP theorem, proposed by Eric Brewer, states that a distributed system cannot simultaneously provide all three properties of consistency, availability, and partition tolerance. If the system is designed to provide consistency, it cannot be available; if it is designed to be available, it cannot be consistent; and if it is designed to tolerate network partitions, it cannot be consistent.",0.944,3,"Two sentences instead of three, and incorrectly says partition tolerance rules out consistency."
+43,summarization,int8,Summarize this paragraph in no more than 25 words: Machine learning models learn patterns from data. They use those patterns to make predictions or decisions on new data. Their performance depends on training data quality and model design.,"Machine learning models learn from data to make predictions or decisions, performance depends on data quality and model design.",0.433,9,"Accurate, 19 words, within limit."
+44,summarization,int8,"Summarize the following in one sentence: Caching stores frequently accessed data in a faster storage layer. This reduces repeated database queries and improves response time, but stale cache entries can cause consistency problems.","Caching stores frequently accessed data in a faster layer to reduce database queries and improve response time, but stale entries can lead to consistency issues.",0.497,10,Accurate single sentence covering benefit and staleness.
+45,summarization,int8,"Summarize this text in exactly three bullet points: Containers package applications with their dependencies. They share the host operating system kernel. Containers are generally more lightweight than virtual machines, which each run a guest operating system.","- Containers package applications with their dependencies.
+- Containers share the host operating system kernel.
+- Containers are generally more lightweight than virtual machines.",0.48,9,Exactly three accurate bullets; omits guest OS detail.
+46,summarization,int8,"Summarize this paragraph in one sentence: An API gateway acts as a single entry point for clients accessing backend services. It can handle routing, authentication, rate limiting, and request transformation.","An API gateway serves as a unified entry point for client requests to backend services, managing routing, authentication, rate limiting, and request transformations.",0.498,10,Accurate single sentence covering all functions.
+47,summarization,int8,Summarize the difference between SQL and NoSQL databases in no more than 30 words.,SQL (Structured Query Language) is a relational database management system that organizes data into tables with predefined schemas. NoSQL (Not Only SQL) databases are designed to handle unstructured or semi-structured data and do not enforce a predefined schema. They are optimized for scalability and performance.,0.786,5,"45 words, over the 30-word limit; calls SQL a database system."
+48,summarization,int8,"Summarize this paragraph in exactly two sentences: Distributed systems consist of multiple computers communicating over a network. They coordinate to provide services, but network failures, latency, and partial outages make coordination challenging.","Distributed systems are composed of multiple computers that communicate over a network to provide services, but network failures, latency, and partial outages make coordination difficult.",0.531,6,Accurate content but one sentence instead of exactly two.
+49,summarization,int8,Summarize the purpose of version control in exactly two sentences.,"Version control allows teams to manage changes to a project's codebase, track modifications, and collaborate effectively by providing a history of changes and allowing for easy recovery of previous versions.",0.526,6,Accurate content but one sentence instead of exactly two.
+50,summarization,int8,"Summarize this text in no more than 20 words: Regular software testing helps identify defects before release. Automated tests make repeated verification faster, while manual testing helps evaluate usability and exploratory scenarios.","Regular testing identifies defects, automated tests speed verification, manual tests evaluate usability.",0.354,9,"12 words, within limit; drops exploratory testing."
+51,instruction_following,int8,Explain database indexing using exactly three bullet points.,"1. **Speeds Up Data Retrieval**: Indexing allows for faster access to data by creating a secondary structure that stores pointers to the actual data. This means that when a query is executed, the database can quickly locate the relevant data without having to scan through the entire table, significantly reducing the time required to retrieve the data.
+
+2. **Improves Query Performance**: By organizing data in a way that makes it easier to find specific information, indexing can improve the performance of database queries. This is particularly useful in scenarios where the same query is executed multiple times, as the database can use the index to quickly locate the data without needing",1.594,5,Truncated at two overlapping bullets; no trade-offs; not three bullets.
+52,instruction_following,int8,Explain what an API is in exactly 20 words.,An API (Application Programming Interface) is a set of rules and protocols for building software applications that other programs can use to communicate with each other.,0.471,5,"26 words, not exactly 20."
+53,instruction_following,int8,Return only valid JSON containing two keys: name and language. Set name to Python and language to programming language.,"```json
+{
+  ""name"": ""Python"",
+  ""language"": ""programming language""
+}
+```",0.37,8,"Correct JSON, but wrapped in a code fence instead of JSON only."
+54,instruction_following,int8,Explain recursion in one short sentence without using the word function.,"Recursion is a method where a problem is solved by breaking it down into smaller, similar subproblems.",0.362,9,"Correct one sentence, avoids 'function'."
+55,instruction_following,int8,"List exactly five programming languages, one per line, without any additional explanation.","Python
+Java
+C++
+JavaScript
+C#",0.239,10,"Exactly five languages, one per line, no extra text."
+56,instruction_following,int8,Answer with only YES or NO: Is Python a compiled language?,NO,0.134,2,Answers NO; the dataset expects YES (Python compiles to bytecode).
+57,instruction_following,int8,Explain cloud computing using exactly two sentences and include one real-world example.,"Cloud computing is a model for delivering computing resources and services over the internet. It allows users to access and use these resources on-demand without the need for local infrastructure. Amazon Web Services (AWS) is a real-world example of cloud computing, providing scalable computing resources and services to businesses and individuals worldwide.",0.804,6,Three sentences instead of exactly two.
+58,instruction_following,int8,Give the answer as a Markdown table with two columns: Concept and Description. Include exactly two rows of data describing RAM and ROM.,"| Concept | Description |
+| --- | --- |
+| RAM | Random Access Memory is a type of computer memory that allows data to be read and written to at any time. It is used to store data that is currently being used by the computer, such as the programs and documents that are currently open. |
+| ROM | Read-Only Memory is a type of computer memory that is used to store data that is not easily changed. It is used to store data that is needed by the computer at all times, such as the computer's boot-up program and the operating system. |",1.492,10,Correct two-column table with RAM and ROM rows.
+59,instruction_following,int8,Explain the difference between frontend and backend development in no more than 15 words.,"Frontend development focuses on user interface and user experience, while backend development deals with server-side logic and data management.",0.403,7,"Accurate but 19 words, over the 15-word limit."
+60,instruction_following,int8,Reply with exactly three words describing machine learning.,"Data analysis, pattern recognition, optimization.",0.223,4,"Five words, not exactly three."
+1,factual,int4,What is the difference between a process and a thread?,"A process is a program that is executing on a computer. It is the basic unit of execution in a computer system. Each process has its own memory space, resources, and execution context. Processes are created by the operating system to run programs.
+
+A thread, on the other hand, is a lightweight process that is a single sequence of instructions executed by a processor. Threads are used to implement concurrency in a process. Each thread has its own memory space, resources, and execution context. Threads are created by the operating system to run code concurrently within a process.
+
+The main difference between a process and a thread is that a process is a complete",1.104,4,"Wrongly claims each thread has its own memory space, contradicting the reference."
+2,factual,int4,What is the primary purpose of DNS?,"The primary purpose of DNS (Domain Name System) is to translate domain names into IP addresses. This allows users to access websites and services using human-readable domain names instead of the more complex and less intuitive IP addresses. Here are some key points about the purpose of DNS:
+
+1. **Address Resolution**: DNS translates domain names into IP addresses. For example, when you type ""www.example.com"" into your browser, DNS converts this to the actual IP address of the server hosting the website.
+
+2. **Ease of Use**: Using domain names is much easier for people to remember and type than IP addresses. For instance, ""www.example.com",1.241,9,Correct with a helpful example; truncated mid-list.
+3,factual,int4,Explain the difference between HTTP and HTTPS.,"HTTP (Hypertext Transfer Protocol) and HTTPS (Hypertext Transfer Protocol Secure) are both protocols used for transmitting data over the internet, but they differ in their security measures.
+
+HTTP is an older protocol that uses the TCP/IP protocol to transmit data. It is not secure, as it does not use encryption to protect the data being transmitted. This means that anyone with the right tools and knowledge can intercept and read the data being sent.
+
+HTTPS, on the other hand, uses SSL/TLS encryption to protect the data being transmitted. SSL/TLS is a protocol that uses cryptography to encrypt the data being transmitted. This means that even",1.483,9,Correct and names SSL/TLS encryption.
+4,factual,int4,What is a database index and why is it useful?,"A database index is a data structure that allows for faster access to data in a database. It is a way to speed up the retrieval of data by creating a table of pointers to the data. When a database index is created, the database engine creates a table that contains pointers to the data in the database. These pointers are stored in a separate table, which is called an index table. The index table contains pointers to the data in the database, which are stored in the form of a table of pointers to the data. This table of pointers is called an index table.
+
+When a user queries the database, the database engine uses the index",1.3,4,Repetitive loop about 'table of pointers' with little real explanation.
+5,factual,int4,What is the difference between RAM and persistent storage?,"RAM (Random Access Memory) and persistent storage are two different types of storage media used in computers. Here are the key differences:
+
+1. **Speed**:
+   - **RAM**: RAM is volatile memory, which means it loses its contents when power is lost. It is used for storing data that the computer needs to access quickly, such as the operating system, application programs, and frequently used data.
+   - **Persistent Storage**: Persistent storage, such as hard drives, SSDs, or solid-state drives, stores data even when the computer is turned off. It is used for storing data that does not need to be accessed quickly,",1.304,7,Correct facts but misfiled under 'Speed' and repeats SSD.
+6,factual,int4,What does an operating system do?,"An operating system (OS) is a crucial software component that manages a computer's hardware resources and provides a platform for various software applications to run. Here are the key functions of an operating system:
+
+1. **Resource Management**: The OS manages the hardware resources of the computer, including processors, memory, storage, and peripherals. It allocates these resources efficiently to ensure that all applications run smoothly.
+
+2. **User Interface**: The OS provides a user interface that allows users to interact with the computer. This can include graphical user interfaces (GUI) for desktop computers, command-line interfaces (CLI) for servers, or other forms of interaction depending",1.253,9,Correct: covers resource management and user interface.
+7,factual,int4,What is the purpose of a load balancer?,"A load balancer is a network device or software application that distributes network traffic across multiple servers. Its primary purpose is to improve the availability, scalability, and performance of web applications and services. Here are some key purposes of a load balancer:
+
+1. Load Balancing: Distributes network traffic evenly across multiple servers to ensure that no single server is overloaded, which can lead to downtime or poor service quality.
+
+2. Fault Tolerance: By distributing traffic, a load balancer can help prevent single points of failure, making the system more resilient to failures.
+
+3. Scalability: A load balancer can be used to scale up or",1.3,9,Correct: distributes traffic for availability and scalability.
+8,factual,int4,What is the difference between authentication and authorization?,"Authentication and authorization are two fundamental concepts in security and access control, each serving a distinct purpose.
+
+**Authentication** is the process of verifying the identity of a user or system. It involves checking the credentials provided by the user to ensure they are legitimate. The primary goal of authentication is to confirm the user's identity. This process typically involves verifying the user's credentials against a database of authorized users. If the credentials are correct, the user is authenticated, and access is granted. If the credentials are incorrect, the user is denied access.
+
+**Authorization**, on the other hand, is the process of determining whether a user is allowed to perform a",1.251,8,"Correct, though authentication explanation conflates it with granting access."
+9,factual,int4,What is a REST API?,"A REST API (Representational State Transfer Application Programming Interface) is a type of API that uses HTTP methods to interact with a web service. It is designed to be simple, efficient, and easy to use, making it a popular choice for building web services. The term ""REST"" stands for ""Representational State Transfer,"" which is a design philosophy for building distributed systems. RESTful APIs are stateless, meaning that each request must contain all the information needed to understand the request, and they use a client-server model to communicate with each other. This makes them easy to implement and use, making them a popular choice for building web services",1.272,9,"Correct: HTTP methods, stateless, client-server."
+10,factual,int4,What is the CAP theorem in distributed systems?,"The CAP theorem is a fundamental principle in distributed computing that states that it is impossible to simultaneously achieve all three of the following properties in a distributed system:
+
+1. **Consistency** (all operations are executed in a way that is consistent across all nodes)
+2. **Availability** (all operations are executed and the system is responsive to requests)
+3. **Partition tolerance** (the system remains operational even if some nodes are disconnected)
+
+The theorem was introduced by Eric Brewer in 2000 and is often summarized by the acronym CAP, which stands for:
+
+- **C**onsistency
+- **A**vailability
+-",1.27,5,Pick-two framing with vaguer property definitions.
+11,reasoning,int4,"If 5 machines produce 5 products in 5 minutes, how long will 100 machines take to produce 100 products at the same rate?","The problem can be solved by understanding the relationship between the number of machines, the number of products, and the time taken.
+
+Given that 5 machines produce 5 products in 5 minutes, we can deduce that each machine produces 1 product in 5 minutes. This is because the rate of production is directly proportional to the number of machines.
+
+Now, if we have 100 machines, each machine will still produce 1 product in 5 minutes. Therefore, 100 machines will produce 100 products in the same 5 minutes.
+
+So, the time taken by 100 machines to",1.275,10,"Correct: 5 minutes, one product per machine per 5 minutes."
+12,reasoning,int4,A bat and a ball cost $1.10 together. The bat costs $1 more than the ball. How much does the ball cost?,"Let's denote the cost of the ball as \( x \) dollars. According to the problem, the bat costs $1 more than the ball, so the cost of the bat is \( x + 1 \) dollars. The problem also states that the total cost of the bat and the ball is $1.10. Therefore, we can write the following equation:
+
+\[ x + (x + 1) = 1.10 \]
+
+Now, let's solve this equation step by step:
+
+1. Combine like terms on the left side of the equation:
+\[ x + x + 1 = 1.",1.247,6,"Correct equation; truncated earlier, before simplifying."
+13,reasoning,int4,"You have 8 identical-looking balls, but one is heavier. Using a balance scale, what is the minimum number of weighings needed to guarantee finding the heavier ball?","To find the minimum number of weighings needed to guarantee finding the heavier ball among 8 identical-looking balls using a balance scale, we can follow these steps:
+
+1. **First Weighing:**
+   - Divide the 8 balls into three groups: two groups of 3 balls each, and one group of 2 balls.
+   - Weigh the two groups of 3 balls against each other.
+
+2. **Second Weighing:**
+   - If the two groups of 3 balls balance, then the heavier ball is in the group of 2 balls. Weigh these 2 balls against each other to find",1.254,8,"Correct 3-3-2 strategy through the second weighing; count of 2 implied, not stated."
+14,reasoning,int4,A farmer has 17 sheep. All but 9 run away. How many sheep remain?,"The farmer has 17 sheep. If all but 9 run away, then the number of sheep that remain is:
+
+17 - 9 = 8
+
+So, 8 sheep remain.",0.481,1,Wrong: answers 8; 'all but 9' means 9 remain.
+15,reasoning,int4,"If today is Monday, what day will it be 100 days from today?","To determine what day of the week it will be 100 days from today, where today is Monday, we can use the fact that a week has 7 days. This means that every 7 days, the day of the week repeats.
+
+First, we calculate how many complete weeks are in 100 days:
+\[ 100 \div 7 = 14 \text{ weeks and } 2 \text{ days remainder} \]
+
+This means that 100 days is equivalent to 14 full weeks plus 2 extra days. Starting from Monday, we count 2 days forward",1.241,8,Finds remainder 2 and starts counting from Monday; final day not stated.
+16,reasoning,int4,A train travels 60 kilometers in 45 minutes. What is its average speed in kilometers per hour?,"To find the average speed of the train, we need to convert the time from minutes to hours and then use the formula for speed, which is distance divided by time.
+
+1. **Convert time from minutes to hours:**
+   - The train travels for 45 minutes. Since there are 60 minutes in an hour, we convert 45 minutes to hours by dividing by 60:
+     \[
+     \text{Time in hours} = \frac{45}{60} = 0.75 \text{ hours}
+     \]
+
+2. **Calculate the speed:**
+   - The",1.268,7,Correct conversion to 0.75 h; truncated before 80 km/h.
+17,reasoning,int4,All roses are flowers. Some flowers fade quickly. Can we conclude that some roses fade quickly?,"Yes, we can conclude that some roses fade quickly. Here's the reasoning:
+
+1. **All roses are flowers**: This means that every rose is a flower, but not every flower is a rose. The term ""rose"" is a subset of the broader category of ""flowers.""
+
+2. **Some flowers fade quickly**: This statement indicates that there are some flowers that lose their color or appearance more quickly than others.
+
+3. **Some roses fade quickly**: Since roses are a subset of flowers, it follows that some roses will also fade quickly, as they are part of the same category.
+
+Therefore, the conclusion that ""some roses fade",1.245,1,"Wrong: concludes yes, an invalid syllogism."
+18,reasoning,int4,A number is doubled and then increased by 10 to get 30. What is the original number?,"Let's denote the original number by \( x \).
+
+According to the problem, the number is doubled and then increased by 10 to get 30. This can be expressed by the equation:
+
+\[ 2x + 10 = 30 \]
+
+To find \( x \), we need to solve this equation. First, we subtract 10 from both sides of the equation:
+
+\[ 2x + 10 - 10 = 30 - 10 \]
+
+This simplifies to:
+
+\[ 2x = 20 \]
+
+Next, we divide both sides by 2",1.263,7,Correct working to 2x = 20; truncated before x = 10.
+19,reasoning,int4,You are in a race and overtake the person in second place. What position are you in now?,"If you overtake the person in second place, you are now in second place.",0.272,10,Correct: second place.
+20,reasoning,int4,"A shop offers a 20 percent discount on a $150 item, followed by an additional 10 percent discount on the reduced price. What is the final price?","To find the final price after the discounts, we need to apply each discount sequentially.
+
+1. **First Discount:**
+   The shop offers a 20% discount on the $150 item. To calculate the discount amount, we multiply $150 by 20% (or 0.20):
+   \[
+   \text{Discount Amount} = 150 \times 0.20 = 30
+   \]
+   Subtract the discount amount from the original price to get the reduced price:
+   \[
+   \text{Reduced Price} = 150",1.274,6,Correct first step ($30 off); truncated before $108.
+21,coding,int4,Write a Python function that checks whether a string is a palindrome. Ignore spaces and letter case.,"To write a Python function that checks whether a string is a palindrome, while ignoring spaces and letter case, you can follow these steps:
+
+1. Convert the string to lowercase to ensure case insensitivity.
+2. Remove all spaces from the string.
+3. Check if the resulting string is equal to its reverse.
+
+Here's the implementation of the function:
+
+```python
+def is_palindrome(s):
+    # Convert the string to lowercase
+    s = s.lower()
+    
+    # Remove all spaces
+    s = s.replace("" "", """")
+    
+    # Check if the string is equal to its reverse
+    return s == s[::-1",1.262,9,"Correct: lowercases, strips spaces, compares with reverse."
+22,coding,int4,Write a Python function that returns the factorial of a non-negative integer using iteration.,"Here's a Python function that calculates the factorial of a non-negative integer using iteration:
+
+```python
+def factorial(n):
+    if n < 0:
+        raise ValueError(""Factorial is not defined for negative numbers"")
+    result = 1
+    for i in range(1, n + 1):
+        result *= i
+    return result
+```
+
+This function works as follows:
+
+1. **Input Validation**: The function first checks if the input `n` is negative. If it is, it raises a `ValueError` with an appropriate message.
+
+2. **Initialization**: The `result` variable is initialized to",1.25,10,Correct iterative factorial with ValueError for negatives.
+23,coding,int4,Write a Python function to remove duplicates from a list while preserving the original order.,"To remove duplicates from a list while preserving the original order, you can use a dictionary to keep track of seen items. Here's a Python function that does this:
+
+```python
+def remove_duplicates_preserve_order(lst):
+    seen = {}
+    result = []
+    for item in lst:
+        if item not in seen:
+            seen[item] = True
+            result.append(item)
+    return result
+
+# Example usage:
+original_list = [1, 2, 2, 3, 4, 4, 5]
+result_list = remove_duplicates_preserve_order(original_list)
+print(result_list)  # Output:",1.251,9,Correct; uses a dict where a set would be simpler.
+24,coding,int4,"What is the time complexity of binary search, and why?","The time complexity of binary search is \( O(\log n) \), where \( n \) is the number of elements in the search space. This is a logarithmic time complexity, which is very efficient for large datasets.
+
+Here's why binary search has this time complexity:
+
+1. **Divide and Conquer**: Binary search works by repeatedly dividing the search space in half. This is similar to the process of dividing a cake into halves, where each division takes half the time of the previous one.
+
+2. **Logarithmic Growth**: The number of comparisons needed to find an element in a sorted list grows logarithmically with",1.248,7,Correct O(log n) but the cake analogy is misleading.
+25,coding,int4,Write a Python function that returns the second-largest distinct number in a list. Return None if it does not exist.,"Here's a Python function that returns the second-largest distinct number in a list. If there is no second-largest distinct number, it returns `None`.
+
+```python
+def second_largest_distinct(nums):
+    if not nums:
+        return None
+
+    # Remove duplicates by converting to a set
+    distinct_nums = set(nums)
+
+    # If there are less than 2 distinct numbers, return None
+    if len(distinct_nums) < 2:
+        return None
+
+    # Sort the distinct numbers in descending order
+    sorted_nums = sorted(distinct_nums, reverse=True)
+
+    # Return the second largest number
+   ",1.268,9,"Correct: distinct set, sort, return second or None."
+26,coding,int4,Explain the difference between a Python list and a tuple.,"A Python list and a tuple are both sequences, which means they are ordered collections of items. However, there are some key differences between them:
+
+1. Mutability: Lists are mutable, which means you can change their contents. Tuples are immutable, so you cannot modify them once they are created.
+
+2. Performance: Lists are generally faster to access and modify than tuples, as they are not stored as immutable objects. Tuples are slightly slower to access and modify.
+
+3. Syntax: Tuples are defined using parentheses `()` while lists are defined using square brackets `[]`. Tuples are often used to store data that should not",1.257,6,"Mutability correct, but wrongly claims lists are faster to access than tuples."
+27,coding,int4,"Write a Python function that counts the frequency of each word in a sentence, ignoring letter case.","Certainly! Below is a Python function that counts the frequency of each word in a sentence, ignoring letter case:
+
+```python
+def count_words(sentence):
+    # Convert the sentence to lowercase to ignore letter case
+    sentence = sentence.lower()
+    
+    # Split the sentence into words
+    words = sentence.split()
+    
+    # Use a dictionary to count the frequency of each word
+    word_count = {}
+    for word in words:
+        if word in word_count:
+            word_count[word] += 1
+        else:
+            word_count[word] = 1
+    
+    return word_count
+
+# Example usage
+sentence = """,1.253,10,Correct lowercase/split/dict counting with return.
+28,coding,int4,What is the difference between == and is in Python?,"In Python, `==` and `is` are both comparison operators, but they serve different purposes and have different behaviors.
+
+1. **`==` (Equal to)**:
+   - This operator compares the values of two expressions. It returns `True` if the values are equal, and `False` otherwise.
+   - For example, `x == y` will return `True` if `x` and `y` are both `5`, but `True` and `False` are not equal, so `x == y` will return `False`.
+
+2. **`is`**:
+   - This operator checks",1.247,4,Garbled == example and truncated before explaining is.
+29,coding,int4,Write a Python function that checks whether a number is prime.,"Here's a Python function that checks whether a number is prime:
+
+```python
+def is_prime(n):
+    if n <= 1:
+        return False
+    if n <= 3:
+        return True
+    if n % 2 == 0 or n % 3 == 0:
+        return False
+    i = 5
+    while i * i <= n:
+        if n % i == 0 or n % (i + 2) == 0:
+            return False
+        i += 6
+    return True
+```
+
+This function works as follows:
+
+1. If `n`",1.263,10,Complete correct 6k±1 primality check.
+30,coding,int4,Explain what a Python generator is and provide a small example.,"A Python generator is a special type of iterator that is created using the `yield` keyword. Unlike normal iterators, which are created by calling the `__iter__()` method on an iterable object, generators are created by defining a function that uses the `yield` keyword. When a generator is called, it starts executing the code until it encounters a `yield` statement, at which point it returns the value and suspends itself. The generator is paused until the `next()` function is called on it, at which point it resumes execution from the point where it was paused. This allows for efficient memory usage, as the generator does not",1.281,7,"Correct explanation of yield and suspension, but no example given."
+31,mathematics,int4,What is 17 multiplied by 24?,17 multiplied by 24 is 408.,0.235,10,Correct: 408.
+32,mathematics,int4,Solve the equation 3x + 7 = 25.,"To solve the equation \(3x + 7 = 25\), we need to isolate \(x\). Here are the steps:
+
+1. Subtract 7 from both sides of the equation to get rid of the constant on the left side:
+   \[
+   3x + 7 - 7 = 25 - 7
+   \]
+   Simplifying this gives:
+   \[
+   3x = 18
+   \]
+
+2. Now, divide both sides by 3 to solve for \(x\):
+   \[
+   \frac{3x}{3} = \frac",1.234,8,Correct to 3x = 18; truncated before x = 6.
+33,mathematics,int4,What is 15 percent of 240?,"To calculate 15 percent of 240, you can use the following formula:
+
+\[ \text{Result} = \text{Total} \times \text{Percentage} \]
+
+Where the Percentage is expressed as a decimal. In this case, 15 percent is 0.15.
+
+\[ \text{Result} = 240 \times 0.15 \]
+
+\[ \text{Result} = 36 \]
+
+So, 15 percent of 240 is 36.",1.124,10,Correct: 36.
+34,mathematics,int4,A rectangle has a length of 12 cm and width of 7 cm. What are its area and perimeter?,"To find the area and perimeter of a rectangle, we use the following formulas:
+
+1. **Area** of a rectangle is given by the formula:
+   \[
+   \text{Area} = \text{length} \times \text{width}
+   \]
+
+2. **Perimeter** of a rectangle is given by the formula:
+   \[
+   \text{Perimeter} = 2 \times (\text{length} + \text{width})
+   \]
+
+Given:
+- Length (\( l \)) = 12 cm
+- Width (\( w \)) = 7 cm
+
+**Step",1.265,5,Correct formulas only; truncated before 84 and 38.
+35,mathematics,int4,"What is the average of 12, 18, 20, 30, and 40?","To find the average of the numbers 12, 18, 20, 30, and 40, you need to follow these steps:
+
+1. Add all the numbers together.
+2. Divide the sum by the number of values.
+
+Let's do the calculation:
+
+1. Sum of the numbers: \(12 + 18 + 20 + 30 + 40 = 110\)
+2. Number of values: There are 5 numbers.
+
+Now, divide the sum by the number of values:
+
+\(\frac{110}{5} = ",1.252,2,"Wrong sum (110 instead of 120), so the average is wrong."
+36,mathematics,int4,A product costs $800 and its price increases by 25 percent. What is the new price?,"To calculate the new price after a 25% increase, you can follow these steps:
+
+1. **Calculate the increase amount**: 
+   The increase is 25% of the original price. So, you multiply the original price by 25% (or 0.25).
+
+   \[
+   \text{Increase} = 800 \times 0.25 = 200
+   \]
+
+2. **Add the increase to the original price**:
+   The new price is the original price plus the increase.
+
+   \[
+   \text{New Price} = 8",1.254,7,Correct $200 increase; truncated before $1000.
+37,mathematics,int4,What is the square root of 2025?,The square root of 2025 is 45.,0.244,10,Correct: 45.
+38,mathematics,int4,A car travels 180 kilometers using 12 liters of fuel. What is its fuel efficiency in kilometers per liter?,"To calculate the fuel efficiency of the car in kilometers per liter, you can use the following formula:
+
+\[
+\text{Fuel Efficiency} = \frac{\text{Total Distance Traveled}}{\text{Total Fuel Used}}
+\]
+
+Given that the car travels 180 kilometers using 12 liters of fuel, you can plug in the values:
+
+\[
+\text{Fuel Efficiency} = \frac{180 \text{ km}}{12 \text{ liters}} = 15 \text{ km/liter}
+\]
+
+So, the car's fuel efficiency is **15 kilometers per liter",1.235,10,Correct: 15 km/L.
+39,mathematics,int4,Convert 2.5 hours into minutes.,"To convert hours into minutes, you multiply the number of hours by 60, since there are 60 minutes in an hour. 
+
+For 2.5 hours:
+
+\[ 2.5 \text{ hours} \times 60 \text{ minutes/hour} = 150 \text{ minutes} \]
+
+So, 2.5 hours is equal to 150 minutes.",0.894,10,Correct: 150 minutes.
+40,mathematics,int4,"If the ratio of boys to girls in a class is 3:5 and there are 40 students, how many boys are there?","To find the number of boys in the class, we can use the given ratio of boys to girls, which is 3:5. This means that for every 3 boys, there are 5 girls. The total number of students is 40.
+
+First, we need to find the total number of parts in the ratio. The ratio 3:5 means there are 3 + 5 = 8 parts in total.
+
+Next, we calculate the number of students per part. Since there are 40 students in total, we divide 40 by 8 to find the number of students per part:
+
+\[",1.252,6,Correct 8-part setup; truncated before 15 boys.
+41,summarization,int4,"Summarize the following in exactly two sentences: A database index improves data retrieval by providing a faster way to locate records. However, indexes require additional storage and can make insertions, updates, and deletions slower because the index must also be maintained.","A database index speeds up data retrieval by providing a faster way to locate records, but it requires additional storage and slows down insertions, updates, and deletions due to the need to maintain the index.",0.527,6,Accurate content but one sentence instead of exactly two.
+42,summarization,int4,Summarize the CAP theorem in exactly three sentences.,"The CAP theorem, proposed by Eric Brewer, states that a distributed system cannot simultaneously achieve all three properties: consistency, availability, and partition tolerance. In other words, a system must choose between these three properties. This theorem highlights the trade-offs that must be made in designing distributed systems.",0.607,6,"Three sentences, but vague pick-two framing without the partition trade-off."
+43,summarization,int4,Summarize this paragraph in no more than 25 words: Machine learning models learn patterns from data. They use those patterns to make predictions or decisions on new data. Their performance depends on training data quality and model design.,"Machine learning models learn from data to predict or make decisions, performance depends on data quality and model design.",0.35,9,"Accurate, 19 words, within limit."
+44,summarization,int4,"Summarize the following in one sentence: Caching stores frequently accessed data in a faster storage layer. This reduces repeated database queries and improves response time, but stale cache entries can cause consistency problems.",Caching stores frequently accessed data to speed up access but may introduce consistency issues due to stale cache entries.,0.334,9,Accurate single sentence; drops reduced database queries.
+45,summarization,int4,"Summarize this text in exactly three bullet points: Containers package applications with their dependencies. They share the host operating system kernel. Containers are generally more lightweight than virtual machines, which each run a guest operating system.","- Containers package applications with their dependencies
+- Containers share the host operating system kernel
+- Containers are generally more lightweight than virtual machines",0.376,9,Exactly three accurate bullets; omits guest OS detail.
+46,summarization,int4,"Summarize this paragraph in one sentence: An API gateway acts as a single entry point for clients accessing backend services. It can handle routing, authentication, rate limiting, and request transformation.","An API gateway serves as a unified interface for clients to access backend services, managing routing, authentication, rate limiting, and request transformations.",0.394,10,Accurate single sentence covering all functions.
+47,summarization,int4,Summarize the difference between SQL and NoSQL databases in no more than 30 words.,"SQL (Structured Query Language) is relational, organized into tables with defined relationships. NoSQL (Not Only SQL) is non-relational, flexible, and scalable, supporting various data models. SQL is transactional, while NoSQL is often schema-less, dynamic, and distributed. SQL is efficient for complex queries, while NoSQL is better for large-scale, distributed, and real-time data processing.",0.826,4,"53 words, well over the 30-word limit."
+48,summarization,int4,"Summarize this paragraph in exactly two sentences: Distributed systems consist of multiple computers communicating over a network. They coordinate to provide services, but network failures, latency, and partial outages make coordination challenging.","Distributed systems involve multiple computers communicating via a network to provide services, but network failures, latency, and partial outages make coordination difficult.",0.409,6,Accurate content but one sentence instead of exactly two.
+49,summarization,int4,Summarize the purpose of version control in exactly two sentences.,"Version control helps track changes, collaborate on projects, and revert to previous versions.",0.254,5,One brief sentence instead of exactly two.
+50,summarization,int4,"Summarize this text in no more than 20 words: Regular software testing helps identify defects before release. Automated tests make repeated verification faster, while manual testing helps evaluate usability and exploratory scenarios.","Regular software testing identifies defects, automated tests speed up verification, manual tests evaluate usability and explore scenarios.",0.327,10,"Accurate, 17 words, within limit."
+51,instruction_following,int4,Explain database indexing using exactly three bullet points.,"Database indexing is a technique used to speed up data retrieval operations. Here are three key points about database indexing:
+
+1. **Speeds Up Data Retrieval**: Indexing allows the database system to quickly locate specific data without having to scan the entire table. This is crucial for applications that frequently search for data, such as search engines, databases, and content management systems. By creating an index on frequently queried fields, the database can return the results faster, reducing the time needed to retrieve data.
+
+2. **Improves Performance**: Indexing helps in reducing the time complexity of queries. Without an index, the database has to scan through all",1.266,4,"Adds a preamble, truncated at two overlapping bullets."
+52,instruction_following,int4,Explain what an API is in exactly 20 words.,"An API (Application Programming Interface) is a set of rules and protocols that allows different software applications to communicate with each other. It defines a standard way for software components to interact, enabling seamless integration and communication across different systems.",0.53,3,"40 words, ignores the exact 20-word limit."
+53,instruction_following,int4,Return only valid JSON containing two keys: name and language. Set name to Python and language to programming language.,"```json
+{
+  ""name"": ""Python"",
+  ""language"": ""programming language""
+}
+```",0.309,8,"Correct JSON, but wrapped in a code fence instead of JSON only."
+54,instruction_following,int4,Explain recursion in one short sentence without using the word function.,Recursion is a process where a function calls itself repeatedly until a certain condition is met.,0.27,2,Uses the forbidden word 'function'.
+55,instruction_following,int4,"List exactly five programming languages, one per line, without any additional explanation.","Python
+Java
+C++
+JavaScript
+C#",0.201,10,"Exactly five languages, one per line, no extra text."
+56,instruction_following,int4,Answer with only YES or NO: Is Python a compiled language?,NO,0.123,2,Answers NO; the dataset expects YES (Python compiles to bytecode).
+57,instruction_following,int4,Explain cloud computing using exactly two sentences and include one real-world example.,"Cloud computing is a model of computing where resources are delivered as services over the internet. It allows users to access and use computing resources (servers, storage, databases, software, and networks) on demand. An example is Amazon Web Services, which provides cloud services for various applications, including web hosting, storage, and databases.",0.66,6,Three sentences instead of exactly two.
+58,instruction_following,int4,Give the answer as a Markdown table with two columns: Concept and Description. Include exactly two rows of data describing RAM and ROM.,"| Concept | Description |
+| --- | --- |
+| RAM | Random Access Memory is a type of computer memory that stores data temporarily while the computer is running. It is volatile, meaning the data stored in RAM is lost when the power is turned off. |
+| ROM | Read-Only Memory is a type of computer memory that stores data permanently. It is non-volatile, meaning the data stored in ROM is not lost when the power is turned off. The data in ROM cannot be changed once it is written. |",1.071,10,Correct table; notes volatility accurately.
+59,instruction_following,int4,Explain the difference between frontend and backend development in no more than 15 words.,"Frontend development focuses on user interface and user experience, while backend development deals with server-side logic and database interactions.",0.324,7,"Accurate but 19 words, over the 15-word limit."
+60,instruction_following,int4,Reply with exactly three words describing machine learning.,"learning, algorithm, prediction.",0.17,9,Exactly three relevant words.

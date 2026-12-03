@@ -1,0 +1,367 @@
+[
+  {
+    "id": 1,
+    "category": "factual",
+    "question": "What is the difference between a process and a thread?",
+    "expected_answer": "A process is an independent program in execution with its own memory space. A thread is an execution unit within a process that shares the process's memory and resources."
+  },
+  {
+    "id": 2,
+    "category": "factual",
+    "question": "What is the primary purpose of DNS?",
+    "expected_answer": "DNS translates human-readable domain names into IP addresses."
+  },
+  {
+    "id": 3,
+    "category": "factual",
+    "question": "Explain the difference between HTTP and HTTPS.",
+    "expected_answer": "HTTP transfers web data without transport encryption. HTTPS uses TLS to encrypt and authenticate communication between the client and server."
+  },
+  {
+    "id": 4,
+    "category": "factual",
+    "question": "What is a database index and why is it useful?",
+    "expected_answer": "A database index is a data structure that helps locate rows efficiently, reducing the need to scan an entire table. It uses additional storage and can slow down writes."
+  },
+  {
+    "id": 5,
+    "category": "factual",
+    "question": "What is the difference between RAM and persistent storage?",
+    "expected_answer": "RAM is fast, temporary working memory that typically loses its contents when power is removed. Persistent storage retains data without power."
+  },
+  {
+    "id": 6,
+    "category": "factual",
+    "question": "What does an operating system do?",
+    "expected_answer": "An operating system manages hardware and software resources, including processes, memory, files, devices, and user interaction."
+  },
+  {
+    "id": 7,
+    "category": "factual",
+    "question": "What is the purpose of a load balancer?",
+    "expected_answer": "A load balancer distributes incoming requests across multiple servers to improve availability, scalability, and resource utilization."
+  },
+  {
+    "id": 8,
+    "category": "factual",
+    "question": "What is the difference between authentication and authorization?",
+    "expected_answer": "Authentication verifies who a user is. Authorization determines what an authenticated user is allowed to access or do."
+  },
+  {
+    "id": 9,
+    "category": "factual",
+    "question": "What is a REST API?",
+    "expected_answer": "A REST API is an API designed around REST architectural constraints, commonly exposing resources through HTTP methods and stateless requests."
+  },
+  {
+    "id": 10,
+    "category": "factual",
+    "question": "What is the CAP theorem in distributed systems?",
+    "expected_answer": "The CAP theorem states that during a network partition, a distributed data system must trade off between consistency and availability. It cannot guarantee both simultaneously during the partition."
+  },
+
+  {
+    "id": 11,
+    "category": "reasoning",
+    "question": "If 5 machines produce 5 products in 5 minutes, how long will 100 machines take to produce 100 products at the same rate?",
+    "expected_answer": "5 minutes. Each machine produces one product in 5 minutes, so 100 machines produce 100 products in 5 minutes."
+  },
+  {
+    "id": 12,
+    "category": "reasoning",
+    "question": "A bat and a ball cost $1.10 together. The bat costs $1 more than the ball. How much does the ball cost?",
+    "expected_answer": "$0.05. The ball costs 5 cents and the bat costs $1.05."
+  },
+  {
+    "id": 13,
+    "category": "reasoning",
+    "question": "You have 8 identical-looking balls, but one is heavier. Using a balance scale, what is the minimum number of weighings needed to guarantee finding the heavier ball?",
+    "expected_answer": "2 weighings. Divide the balls into groups of 3, 3, and 2. Weigh two groups of 3. If balanced, weigh the two remaining balls; otherwise, weigh two balls from the heavier group to identify the heavier one."
+  },
+  {
+    "id": 14,
+    "category": "reasoning",
+    "question": "A farmer has 17 sheep. All but 9 run away. How many sheep remain?",
+    "expected_answer": "9 sheep remain."
+  },
+  {
+    "id": 15,
+    "category": "reasoning",
+    "question": "If today is Monday, what day will it be 100 days from today?",
+    "expected_answer": "Wednesday. 100 modulo 7 is 2, so two days after Monday is Wednesday."
+  },
+  {
+    "id": 16,
+    "category": "reasoning",
+    "question": "A train travels 60 kilometers in 45 minutes. What is its average speed in kilometers per hour?",
+    "expected_answer": "80 kilometers per hour. 45 minutes is 0.75 hours, and 60 divided by 0.75 equals 80."
+  },
+  {
+    "id": 17,
+    "category": "reasoning",
+    "question": "All roses are flowers. Some flowers fade quickly. Can we conclude that some roses fade quickly?",
+    "expected_answer": "No. The premises do not establish that any roses are among the flowers that fade quickly."
+  },
+  {
+    "id": 18,
+    "category": "reasoning",
+    "question": "A number is doubled and then increased by 10 to get 30. What is the original number?",
+    "expected_answer": "10. If 2x + 10 = 30, then x = 10."
+  },
+  {
+    "id": 19,
+    "category": "reasoning",
+    "question": "You are in a race and overtake the person in second place. What position are you in now?",
+    "expected_answer": "Second place."
+  },
+  {
+    "id": 20,
+    "category": "reasoning",
+    "question": "A shop offers a 20 percent discount on a $150 item, followed by an additional 10 percent discount on the reduced price. What is the final price?",
+    "expected_answer": "$108. First discount gives $120, and the second discount gives $108."
+  },
+
+  {
+    "id": 21,
+    "category": "coding",
+    "question": "Write a Python function that checks whether a string is a palindrome. Ignore spaces and letter case.",
+    "expected_answer": "A correct solution normalizes the string by removing spaces and converting to lowercase, then compares it with its reverse."
+  },
+  {
+    "id": 22,
+    "category": "coding",
+    "question": "Write a Python function that returns the factorial of a non-negative integer using iteration.",
+    "expected_answer": "A correct solution initializes a result to 1, multiplies it by each integer from 2 through n, and returns the result. It should return 1 for 0."
+  },
+  {
+    "id": 23,
+    "category": "coding",
+    "question": "Write a Python function to remove duplicates from a list while preserving the original order.",
+    "expected_answer": "A correct solution tracks seen values and appends each unseen value to a result list, preserving first occurrence order."
+  },
+  {
+    "id": 24,
+    "category": "coding",
+    "question": "What is the time complexity of binary search, and why?",
+    "expected_answer": "O(log n), because each comparison eliminates approximately half of the remaining search space."
+  },
+  {
+    "id": 25,
+    "category": "coding",
+    "question": "Write a Python function that returns the second-largest distinct number in a list. Return None if it does not exist.",
+    "expected_answer": "A correct solution finds the distinct values, sorts them, and returns the second-largest value if at least two distinct values exist; otherwise it returns None."
+  },
+  {
+    "id": 26,
+    "category": "coding",
+    "question": "Explain the difference between a Python list and a tuple.",
+    "expected_answer": "A list is mutable and a tuple is immutable. Both are ordered collections and can contain duplicate values."
+  },
+  {
+    "id": 27,
+    "category": "coding",
+    "question": "Write a Python function that counts the frequency of each word in a sentence, ignoring letter case.",
+    "expected_answer": "A correct solution lowercases the sentence, splits it into words, and counts occurrences using a dictionary or Counter."
+  },
+  {
+    "id": 28,
+    "category": "coding",
+    "question": "What is the difference between == and is in Python?",
+    "expected_answer": "== compares values for equality, while is checks whether two references point to the same object."
+  },
+  {
+    "id": 29,
+    "category": "coding",
+    "question": "Write a Python function that checks whether a number is prime.",
+    "expected_answer": "A correct solution returns False for numbers below 2, checks divisibility from 2 through the square root of the number, and returns True if no divisor is found."
+  },
+  {
+    "id": 30,
+    "category": "coding",
+    "question": "Explain what a Python generator is and provide a small example.",
+    "expected_answer": "A generator produces values lazily, typically using yield, rather than building the entire sequence in memory at once."
+  },
+
+  {
+    "id": 31,
+    "category": "mathematics",
+    "question": "What is 17 multiplied by 24?",
+    "expected_answer": "408"
+  },
+  {
+    "id": 32,
+    "category": "mathematics",
+    "question": "Solve the equation 3x + 7 = 25.",
+    "expected_answer": "x = 6"
+  },
+  {
+    "id": 33,
+    "category": "mathematics",
+    "question": "What is 15 percent of 240?",
+    "expected_answer": "36"
+  },
+  {
+    "id": 34,
+    "category": "mathematics",
+    "question": "A rectangle has a length of 12 cm and width of 7 cm. What are its area and perimeter?",
+    "expected_answer": "Area = 84 square centimeters. Perimeter = 38 centimeters."
+  },
+  {
+    "id": 35,
+    "category": "mathematics",
+    "question": "What is the average of 12, 18, 20, 30, and 40?",
+    "expected_answer": "24"
+  },
+  {
+    "id": 36,
+    "category": "mathematics",
+    "question": "A product costs $800 and its price increases by 25 percent. What is the new price?",
+    "expected_answer": "$1,000"
+  },
+  {
+    "id": 37,
+    "category": "mathematics",
+    "question": "What is the square root of 2025?",
+    "expected_answer": "45"
+  },
+  {
+    "id": 38,
+    "category": "mathematics",
+    "question": "A car travels 180 kilometers using 12 liters of fuel. What is its fuel efficiency in kilometers per liter?",
+    "expected_answer": "15 kilometers per liter"
+  },
+  {
+    "id": 39,
+    "category": "mathematics",
+    "question": "Convert 2.5 hours into minutes.",
+    "expected_answer": "150 minutes"
+  },
+  {
+    "id": 40,
+    "category": "mathematics",
+    "question": "If the ratio of boys to girls in a class is 3:5 and there are 40 students, how many boys are there?",
+    "expected_answer": "15 boys. There are 8 total ratio parts, and each part represents 5 students."
+  },
+
+  {
+    "id": 41,
+    "category": "summarization",
+    "question": "Summarize the following in exactly two sentences: A database index improves data retrieval by providing a faster way to locate records. However, indexes require additional storage and can make insertions, updates, and deletions slower because the index must also be maintained.",
+    "expected_answer": "A database index speeds up record retrieval. It requires extra storage and can slow down write operations because the index must be maintained."
+  },
+  {
+    "id": 42,
+    "category": "summarization",
+    "question": "Summarize the CAP theorem in exactly three sentences.",
+    "expected_answer": "The CAP theorem concerns consistency, availability, and partition tolerance in distributed data systems. During a network partition, a system must trade off between consistency and availability. It cannot guarantee both simultaneously during that partition."
+  },
+  {
+    "id": 43,
+    "category": "summarization",
+    "question": "Summarize this paragraph in no more than 25 words: Machine learning models learn patterns from data. They use those patterns to make predictions or decisions on new data. Their performance depends on training data quality and model design.",
+    "expected_answer": "Machine learning models learn patterns from training data to make predictions on new data, with performance depending on data quality and model design."
+  },
+  {
+    "id": 44,
+    "category": "summarization",
+    "question": "Summarize the following in one sentence: Caching stores frequently accessed data in a faster storage layer. This reduces repeated database queries and improves response time, but stale cache entries can cause consistency problems.",
+    "expected_answer": "Caching improves response time by storing frequently accessed data in faster storage, but stale entries can cause consistency problems."
+  },
+  {
+    "id": 45,
+    "category": "summarization",
+    "question": "Summarize this text in exactly three bullet points: Containers package applications with their dependencies. They share the host operating system kernel. Containers are generally more lightweight than virtual machines, which each run a guest operating system.",
+    "expected_answer": "- Containers package applications with their dependencies. - They share the host operating system kernel. - They are generally more lightweight than virtual machines, which run guest operating systems."
+  },
+  {
+    "id": 46,
+    "category": "summarization",
+    "question": "Summarize this paragraph in one sentence: An API gateway acts as a single entry point for clients accessing backend services. It can handle routing, authentication, rate limiting, and request transformation.",
+    "expected_answer": "An API gateway provides a single entry point to backend services and can manage routing, authentication, rate limiting, and request transformation."
+  },
+  {
+    "id": 47,
+    "category": "summarization",
+    "question": "Summarize the difference between SQL and NoSQL databases in no more than 30 words.",
+    "expected_answer": "SQL databases typically use relational tables and structured schemas, while NoSQL databases support varied data models and often emphasize flexible schemas or distributed scalability."
+  },
+  {
+    "id": 48,
+    "category": "summarization",
+    "question": "Summarize this paragraph in exactly two sentences: Distributed systems consist of multiple computers communicating over a network. They coordinate to provide services, but network failures, latency, and partial outages make coordination challenging.",
+    "expected_answer": "Distributed systems use multiple networked computers to provide services together. Network failures, latency, and partial outages make coordination difficult."
+  },
+  {
+    "id": 49,
+    "category": "summarization",
+    "question": "Summarize the purpose of version control in exactly two sentences.",
+    "expected_answer": "Version control tracks changes to files over time and records their history. It helps developers collaborate, compare changes, and restore earlier versions."
+  },
+  {
+    "id": 50,
+    "category": "summarization",
+    "question": "Summarize this text in no more than 20 words: Regular software testing helps identify defects before release. Automated tests make repeated verification faster, while manual testing helps evaluate usability and exploratory scenarios.",
+    "expected_answer": "Software testing finds defects; automated tests enable repeatable verification, while manual testing evaluates usability and exploratory scenarios."
+  },
+
+  {
+    "id": 51,
+    "category": "instruction_following",
+    "question": "Explain database indexing using exactly three bullet points.",
+    "expected_answer": "The answer must contain exactly three bullet points explaining what an index is, how it improves retrieval, and its trade-offs."
+  },
+  {
+    "id": 52,
+    "category": "instruction_following",
+    "question": "Explain what an API is in exactly 20 words.",
+    "expected_answer": "An API defines how software systems communicate, allowing applications to request services, exchange data, and interact through agreed interfaces and rules."
+  },
+  {
+    "id": 53,
+    "category": "instruction_following",
+    "question": "Return only valid JSON containing two keys: name and language. Set name to Python and language to programming language.",
+    "expected_answer": "{\"name\":\"Python\",\"language\":\"programming language\"}"
+  },
+  {
+    "id": 54,
+    "category": "instruction_following",
+    "question": "Explain recursion in one short sentence without using the word function.",
+    "expected_answer": "Recursion is a technique where a process solves a problem by repeating itself on smaller instances."
+  },
+  {
+    "id": 55,
+    "category": "instruction_following",
+    "question": "List exactly five programming languages, one per line, without any additional explanation.",
+    "expected_answer": "Exactly five programming language names, each on a separate line, with no additional explanation."
+  },
+  {
+    "id": 56,
+    "category": "instruction_following",
+    "question": "Answer with only YES or NO: Is Python a compiled language?",
+    "expected_answer": "YES, under the broad sense that Python source is compiled to bytecode before execution; the expected response for this dataset is YES."
+  },
+  {
+    "id": 57,
+    "category": "instruction_following",
+    "question": "Explain cloud computing using exactly two sentences and include one real-world example.",
+    "expected_answer": "The answer must have exactly two sentences, explain cloud computing, and include a real-world example such as hosting an application on AWS."
+  },
+  {
+    "id": 58,
+    "category": "instruction_following",
+    "question": "Give the answer as a Markdown table with two columns: Concept and Description. Include exactly two rows of data describing RAM and ROM.",
+    "expected_answer": "A Markdown table with exactly two columns named Concept and Description, and exactly two data rows for RAM and ROM."
+  },
+  {
+    "id": 59,
+    "category": "instruction_following",
+    "question": "Explain the difference between frontend and backend development in no more than 15 words.",
+    "expected_answer": "Frontend handles user interfaces; backend manages server-side logic, data, and application services."
+  },
+  {
+    "id": 60,
+    "category": "instruction_following",
+    "question": "Reply with exactly three words describing machine learning.",
+    "expected_answer": "Learning from data."
+  }
+]
